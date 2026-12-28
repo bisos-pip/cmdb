@@ -3,9 +3,14 @@
 #+AUTHOR: Mohsen BANAN
 #+OPTIONS: toc:4
 
-~Blee Panel Controls~: [[elisp:(show-all)][Show-All]] | [[elisp:(org-shifttab)][Overview]] | [[elisp:(progn (org-shifttab) (org-content))][Content]] | [[elisp:(delete-other-windows)][(1)]] | [[elisp:(progn (save-buffer) (kill-buffer))][S&Q]] | [[elisp:(save-buffer)][Save]]  | [[elisp:(kill-buffer)][Quit]]  | [[elisp:(bury-buffer)][Bury]]  \\
-~Panel Links~:  [[file:../_nodeBase_/fullUsagePanel-en.org][Blee Panel]] | [[file:./py3/panels/bisos.facter/_nodeBase_/fullUsagePanel-en.org][Github Panel]]
-~See Also~: [[https://pypi.org/project/bisos.facter][At PYPI]] | [[https://github.com/bisos-pip/pycs][bisos.PyCS]] | [[https://github.com/bisos-pip/cmdb][bisos.cmdb]]
+~Blee Panel Controls~: [[elisp:(show-all)][Show-All]] | [[elisp:(org-shifttab)][Overview]] |
+[[elisp:(progn (org-shifttab) (org-content))][Content]] | [[elisp:(delete-other-windows)][(1)]] |
+[[elisp:(progn (save-buffer) (kill-buffer))][S&Q]] | [[elisp:(save-buffer)][Save]]  |
+[[elisp:(kill-buffer)][Quit]]  | [[elisp:(bury-buffer)][Bury]]  \\ ~Panel Links~:
+[[file:../_nodeBase_/fullUsagePanel-en.org][Blee Panel]] |
+[[file:./py3/panels/bisos.facter/_nodeBase_/fullUsagePanel-en.org][Github Panel]] ~See Also~:
+[[https://pypi.org/project/bisos.facter][At PYPI]] | [[https://github.com/bisos-pip/pycs][bisos.PyCS]] |
+[[https://github.com/bisos-pip/cmdb][bisos.cmdb]]
 
 * Overview
 bisos.cmdb is BISOS's CMDB (Configuration Management DataBase) layer. It joins three sources:
@@ -20,6 +25,13 @@ Container is now Platform (=cntnr= -> =pltfrm=, 2026-12-28). Today's commands:
   and its cmdb repo.
 - =cmdbPltfrmVMs.cs= --- VM titles (virsh) from those fps.
 Retired 2026-12-28: =cmdbSiteCntnrs.cs= (the registrar lists the same) and the =facterCapture= stub.
+- =cmdbNetbox.cs= --- the CMDB into NetBox: =cmdbCollect= (the site's record, from the registrar and
+  facter by rpyc), =netboxSync= (one way, idempotent, as NetBox's =cmdb= user), =netboxDrift= (dry: what
+  a sync would change; =cmdb verify: ok|fail=).
+
+The mapping: a box is a NetBox Device; a virtual platform (a container, a Virt guest) a VirtualMachine in
+a Cluster on its box's Device; a Pure platform the Device itself. Mind the names: NetBox's "Platform" is
+the OS (Debian 13.1), not a BISOS Platform. The API token is bisos.netbox's =/etc/netbox/cmdb-api-token=.
 
 /bisos.cmdb/ is based on PyCS-Foundation and can be used both as a Command and
 as a Service (invoke/perform model of remote operations) using RPYC for central
@@ -28,7 +40,8 @@ management of multiple systems.
 
 * Table of Contents     :TOC:
 - [[#overview][Overview]]
-- [[#part-of-bisos-----bystar-internet-services-operating-system][Part of BISOS --- ByStar Internet Services Operating System]]
+- [[#part-of-bisos-----bystar-internet-services-operating-system][Part of BISOS --- ByStar Internet
+  Services Operating System]]
 - [[#bisoscmdb-is-a-command-services-pycs-facility][bisos.cmdb is a Command Services (PyCS) Facility]]
 -  [[#uses-of-bisoscmdb][Uses of bisos.cmdb]]
 - [[#bisoscmdb-as-a-standalone-piece-of-bisos][bisos.cmdb as a Standalone Piece of BISOS]]
@@ -41,21 +54,24 @@ management of multiple systems.
     - [[#performer][Performer]]
     - [[#invoker][Invoker]]
   - [[#use-by-python-script][Use by Python script]]
-    - [[#bisoscmdb-source-code-is-in-writen-in-comeega-collaborative-org-mode-enhanced-emacs-generalized-authorship----httpsgithubcombx-bleecomeega][bisos.cmdb Source Code is in writen in COMEEGA (Collaborative Org-Mode Enhanced Emacs Generalized Authorship) -- https://github.com/bx-blee/comeega.]]
-    - [[#the-primary-api-for-bisoscmdb-is-bisoscmdbcmdb-csupy-it-is-self-documented-in-comeega][The primary API for bisos.cmdb is ./bisos/cmdb/cmdb-csu.py. It is self documented in COMEEGA.]]
+    - [[#bisoscmdb-source-code-is-in-writen-in-comeega-collaborative-org-mode-enhanced-emacs-generalized-authorship----httpsgithubcombx-bleecomeega][bisos.cmdb
+      Source Code is in writen in COMEEGA (Collaborative Org-Mode Enhanced Emacs Generalized Authorship)
+      -- https://github.com/bx-blee/comeega.]]
+    - [[#the-primary-api-for-bisoscmdb-is-bisoscmdbcmdb-csupy-it-is-self-documented-in-comeega][The
+      primary API for bisos.cmdb is ./bisos/cmdb/cmdb-csu.py. It is self documented in COMEEGA.]]
 - [[#documentation-and-blee-panels][Documentation and Blee-Panels]]
   - [[#bisoscmdb-blee-panels][bisos.cmdb Blee-Panels]]
 - [[#support][Support]]
 
 * Part of BISOS --- ByStar Internet Services Operating System
 
-Layered on top of Debian, *BISOS*: (By* Internet Services Operating System) is a
-unified and universal framework for developing both internet services and
-software-service continuums that use internet services. See [[https://github.com/bxGenesis/start][Bootstrapping
-ByStar, BISOS and Blee]] for information about getting started with BISOS.\\
+Layered on top of Debian, *BISOS*: (By* Internet Services Operating System) is a unified and universal
+framework for developing both internet services and software-service continuums that use internet
+services. See [[https://github.com/bxGenesis/start][Bootstrapping ByStar, BISOS and Blee]] for
+information about getting started with BISOS.\\
 *BISOS* is a foundation for *The Libre-Halaal ByStar Digital Ecosystem* which is
-described as a cure for losses of autonomy and privacy in a book titled: [[https://github.com/bxplpc/120033][Nature
-of Polyexistentials]]
+described as a cure for losses of autonomy and privacy in a book titled:
+[[https://github.com/bxplpc/120033][Nature of Polyexistentials]]
 
 /bisos.cmdb/ is part of BISOS.
 
@@ -83,8 +99,8 @@ See https://github.com/bisos-pip/b for an overview.
 *  Uses of bisos.cmdb
 
 Within BISOS, bisos.cmdb is the CMDB layer over siteRegistrars, facter and NetBox (see Overview).
-The collector and the NetBox sync are planned (AI-WorkPlan.org 2.2, 4.2); =cmdb.cs=, =roPerf-cmdb.cs=
-and =roInv-cmdb.cs=, named under Usage below, do not exist yet.
+The collector and the NetBox sync are =cmdbNetbox.cs= (AI-WorkPlan.org 2.2, 4.2); =cmdb.cs=,
+=roPerf-cmdb.cs= and =roInv-cmdb.cs=, named under Usage below, do not exist yet.
 
 
 * bisos.cmdb as a Standalone Piece of BISOS

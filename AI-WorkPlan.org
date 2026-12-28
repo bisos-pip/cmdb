@@ -19,6 +19,21 @@
 ####+END:
 
 ####+BEGIN: b:ai:workflow/driver
+*  [[elisp:(revert-buffer)][revert-buffer]] | [[elisp:(toggle-read-only)][read/wr]] | [[elisp:(show-all)][Show-All]]  [[elisp:(org-shifttab)][Overview]]  [[elisp:(progn (org-shifttab) (org-content))][Content]] | [[elisp:(delete-other-windows)][(1)]] | [[elisp:(progn (save-buffer) (kill-buffer))][S&Q]] [[elisp:(save-buffer)][Save]] [[elisp:(kill-buffer)][Quit]] [[elisp:(bury-buffer)][Bury]] [[elisp:(magit)][Magit]]
+*  [[elisp:(org-cycle)][AI Workflow Driver]]  --  *$Emacs*  *^Bash*  /@VS Code/  #prompt-claude  _!submit-claude_
+  State     :: (Refresh, on the Info line, shows the session)
+  Info      :: *[[elisp:(b:ai:workflow/driver/refresh)][$Refresh]]* | *[[elisp:(blee:bnsm:panel-goto "/bisos/panels/bisos-core/bisos-pip/bisos.aiActivity/newStart/_nodeBase_")][$Panel]]* | *[[elisp:(b:vscode:claude/dispatch)][$Transient]]* | *[[elisp:(b:vscode/partnerShow)][$partner]]* | *[[file:/bisos/git/bxRepos/blee/vscode-claude/README.org][$vscode-claude-README]]* | *[[file:/bisos/git/bxRepos/bisos-pip/aiActivity/README.org][$aiActivity-README]]*
+  newStart  :: *[[bashRun:vscodeClaude-assemble.cs -i fullCheck][$setup-check]]* | *[[bashRun:vscodeClaude-assemble.cs -i fullUpdate][$setup]]* | *[[elisp:(b:vscode/init)][$partner-init]]* | [[aiActivity:session-start][#session-start]] | _[[aiActivity:S=session-start][!session-start]]_
+  VS Code   :: *[[bashRunHere:vscode.cs][^vscode.cs]]* | *[[bashRunHere:vscodeClaude.cs][^vscodeClaude.cs]]* | /[[elisp:(b:vscode/fileOpen)][@Visit]]/ | /[[elisp:(b:vscode/rootOpen)][@root-window]]/   <- Ctrl+K Ctrl+E
+  Session   :: *[[elisp:(b:vscode:claude/sessionSelect)][$select-session]]* | [[aiActivity:session-start][#session-start]] | [[aiActivity:session-report][#session-report]] | [[aiActivity:session-summary][#session-summary]] | _[[aiActivity:S=session-start][!session-start]]_
+  Activity  :: *[[bashRunHere:aiActivity.cs][^aiActivity.cs]]* | [[aiActivity:activity-reach][#activity-reach]] | [[aiActivity:activity-report][#activity-report]] | _[[aiActivity:S=activity-reach][!activity-reach]]_
+  Read      :: [[aiActivity:status-read][#status-read]] | [[aiActivity:archive-read][#archive-read]] | [[aiActivity:ai-outputs][#ai-outputs]] | _[[aiActivity:S=status-read][!status-read]]_ | _[[aiActivity:S=archive-read][!archive-read]]_ | _[[aiActivity:S=ai-outputs][!ai-outputs]]_
+  Work      :: [[aiActivity:todo-do][#todo-do]] | [[aiActivity:todo-done][#todo-done]] | _[[aiActivity:S=todo-do][!todo-do]]_ | _[[aiActivity:S=todo-done][!todo-done]]_ | *[[elisp:(b:ai:workflow/driver/aiOutputsVisit)][$Visit-AiOutputs]]*
+  Record    :: [[aiActivity:status-update][#status-update]] | [[aiActivity:archive-update][#archive-update]] | [[aiActivity:context-trim][#context-trim]] | _[[aiActivity:S=status-update][!status-update]]_ | _[[aiActivity:S=archive-update][!archive-update]]_
+  Git       :: [[aiActivity:git-uncommitted-list][#git-uncommitted-list]] | [[aiActivity:git-commit-msg][#git-commit-msg]] | _[[aiActivity:S=git-uncommitted-list][!git-uncommitted-list]]_ | _[[aiActivity:S=git-commit-msg][!git-commit-msg]]_
+  Close     :: [[aiActivity:session-verify][#session-verify]] | [[aiActivity:skills-improve][#skills-improve]] | _[[aiActivity:S=git-commit-walk][!git-commit-walk]]_ | _[[aiActivity:S=git-pull-list-add][!git-pull-list-add]]_
+  newResume :: *[[bashRun:git -C /bxRepos/blee-binders/evolution pull --rebase][$outputs-pull]]* | *[[elisp:(b:ai:workflow/driver/pullListVisit)][$pull-list]]* | *[[bashRun:pipPkgsStatus.cs -i pkgsStatus][$pipPkgsStatus]]* | [[aiActivity:newResume-confirm][#newResume-confirm]] | _[[aiActivity:S=newResume-confirm][!newResume-confirm]]_
+
 ####+END:
 
 This Work Plan file drives the AI collaborative development.
@@ -54,8 +69,8 @@ after bisos-pip/facter AI-WorkPlan.org 2.5):
 - *Initially =.internal= on Generic-Public*: everything is first served and regression-tested on one
   machine, with the dummy site (=bro_rawBisosSite=), as siteRegistrars is. The UI is NetBox's
   =netbox.internal=, created first; there is no =cmdb.internal= (Mohsen, 2026-12-28).
-- *Container is now Platform* (=cntnr= -> =pltfrm=), in names, code and text (Mohsen, 2026-12-28): done in
-  bisos.cmdb (2.1); the rest of BISOS in Stage 5.
+- *Container is now Platform* (=cntnr= -> =pltfrm=), in names, code and text (Mohsen, 2026-12-28): done
+  in bisos.cmdb (2.1); the rest of BISOS in Stage 5.
 
 Related terms: the modelAndTerminology panel (Materializer, Rpyc-Reach, CapabilityQualifier).
 
@@ -99,7 +114,8 @@ capability served at =.internal= on Generic-Public.
 
 * Stage 2 TODOs  -- In Progress
 ** +
-** TODO [#A] <<2.1>> The old code: keep, rework or retire :aiAndMe:
+** DONE [#A] <<2.1>> The old code: keep, rework or retire :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 SCHEDULED: <2026-12-28 Mon>
 :PROPERTIES:
 :ORIGIN: Mohsen
@@ -115,21 +131,23 @@ Decide which survive the new layer; =purpose= duplicates the registrar's, =locat
 ----- Results: ------
 <2026-12-28 Mon> Done as recommended and agreed (Mohsen: "Go with 2.1 on that basis"; cntnr -> pltfrm in
 every .cs). Plain =mv= / =rm=:
-- Retired: =cmdbSiteCntnrs.py= and =bin/cmdbSiteCntnrs.cs= (=bpoCntnrIds=: the registrar lists the same), and
-  =cmdbCntnr_facterCapture= (a stub; the collector of 2.2 replaces it).
+- Retired: =cmdbSiteCntnrs.py= and =bin/cmdbSiteCntnrs.cs= (=bpoCntnrIds=: the registrar lists the same),
+  and =cmdbCntnr_facterCapture= (a stub; the collector of 2.2 replaces it).
 - Renamed: =cmdbCntnrRepo= -> =cmdbPltfrmRepo= (module and .cs; =CmdbCntnr_FPs= -> =CmdbPltfrm_FPs=,
-  =cmdbCntnr_fps[_init]= -> =cmdbPltfrm_fps[_init]=); =cmdbCntnrVMs= -> =cmdbPltfrmVMs= (=cntnrCmdbApplyToVmTitle=
-  -> =pltfrmCmdbApplyToVmTitle=). Texts: BpoContainer -> Platform-BPO. A second, identical =cmdbCntnr_fps=
-  class (it silently overrode the first) removed. =cmdbPltfrm_fps_init= is still a copy of =cmdbPltfrm_fps=
-  (examples only): kept by name, to make a real init when the record of 2.2 is settled.
-- Kept: the fps =purpose=, =terse=, =location= (=fp_cmdb_*=, at =<Platform-BPO>/cmdb/describe=); =location=
-  is to become a field of the 2.2 record (the registrar has nothing for it). =cmdbPltfrmVMs= (virsh titles)
-  kept as is, its place (virtualization rather than CMDB) to decide later.
-- Dblocks regenerated through Blee (particulars, csInfo, csuListProc, exposedSymbols, the renamed classHeads);
-  the panel's Design and Evolution text updated; the model panel's Platform entry records the rule.
-Tested: =py_compile= of all; =cmdbPltfrmRepo.cs= and =cmdbPltfrmVMs.cs= show their menus (PATH: the repo's
-=py3/bin=). Not run against a Platform-BPO (none here). Not done: =setup.py= still lists the old scripts
-(=pypiProc.sh= regenerates it: the user's); the installed copies need =pypiProc.sh -i pkgReInstall=.
+  =cmdbCntnr_fps[_init]= -> =cmdbPltfrm_fps[_init]=); =cmdbCntnrVMs= -> =cmdbPltfrmVMs=
+  (=cntnrCmdbApplyToVmTitle= -> =pltfrmCmdbApplyToVmTitle=). Texts: BpoContainer -> Platform-BPO. A
+  second, identical =cmdbCntnr_fps= class (it silently overrode the first) removed. =cmdbPltfrm_fps_init=
+  is still a copy of =cmdbPltfrm_fps= (examples only): kept by name, to make a real init when the record
+  of 2.2 is settled.
+- Kept: the fps =purpose=, =terse=, =location= (=fp_cmdb_*=, at =<Platform-BPO>/cmdb/describe=);
+  =location= is to become a field of the 2.2 record (the registrar has nothing for it). =cmdbPltfrmVMs=
+  (virsh titles) kept as is, its place (virtualization rather than CMDB) to decide later.
+- Dblocks regenerated through Blee (particulars, csInfo, csuListProc, exposedSymbols, the renamed
+  classHeads); the panel's Design and Evolution text updated; the model panel's Platform entry records
+  the rule. Tested: =py_compile= of all; =cmdbPltfrmRepo.cs= and =cmdbPltfrmVMs.cs= show their menus
+  (PATH: the repo's =py3/bin=). Not run against a Platform-BPO (none here). Not done: =setup.py= still
+  lists the old scripts (=pypiProc.sh= regenerates it: the user's); the installed copies need
+  =pypiProc.sh -i pkgReInstall=.
 ** TODO [#A] <<2.2>> The CMDB record and the collector :aiAndMe:
 SCHEDULED: <2026-12-28 Mon>
 :PROPERTIES:
@@ -139,11 +157,25 @@ SCHEDULED: <2026-12-28 Mon>
 :BASE: this
 :FOUND: <2026-12-28 Mon>
 :END:
-One record per box and container, joined from the registrar (=reg_box_list=, =reg_container_unitsListAll=,
-through its invokers) and facter (each platform's performer: its address from the registrar's records and
-siteRegNets). The record's shape is NetBox-independent; NetBox is mapped from it in Stage 4. Collected
-where: a cmdb store (a BPO on a site; on Generic-Public a bro_ with ignored updates, as the registrar's).
------ Results: ------
+One record per box and container, joined from the registrar (=reg_box_list=,
+=reg_container_unitsListAll=, through its invokers) and facter (each platform's performer: its address
+from the registrar's records and siteRegNets). The record's shape is NetBox-independent; NetBox is mapped
+from it in Stage 4. Collected where: a cmdb store (a BPO on a site; on Generic-Public a bro_ with ignored
+updates, as the registrar's). ----- Results: ------ <2026-12-28 Mon> Done (agreed with Mohsen: the
+mapping, the token's home, the name clash note):
+- =py3/bisos/cmdb/cmdbCollect.py=: the record (=CmdbRecord= of =BoxRec= and =PltfrmRec=,
+  NetBox-independent). The registrar through its invokers' SAP, in-process (=cs.ro.roInvokeCmndAtSap=):
+  =box_unitsList= and =container_unitsListAll= (each returns full records); never assigns a number. Facts
+  through facter's invoker SAP =here/svcFacter/facter-roInv.cs= (=factName= of 15 facts: networking, os,
+  virtual, dmi, cpu, memory); this platform found by =thisSys_locateBoxInAll= and matched on the
+  registrar's key. A box's facts are the dmi facts of a platform on it. Other platforms carry no facts
+  until facter is reachable on the site's network (3.1).
+- No store: the record is collected on demand; NetBox holds the projection.
+- Must run in a CS program (=cmdbNetbox.cs=): cs.ro's SAP classes need the framework's parameters.
+- Found: rpyc results are netref proxies; the performer allows no public attributes, so =plain()=
+  iterates keys and indexes (no =.items()=); =box_unitRead= is not needed (the lists carry the records).
+  Tested: =cmdbNetbox.cs -i cmdbCollect= on this host: site generic-public, box 1001 (Amazon EC2
+  r5.24xlarge), platform GAG-1001 (docker, Debian 13.1, 172.16.13.2/24), facts by rpyc.
 ** TODO [#A] <<2.3>> bisos.cmdb as a capability, at .internal on Generic-Public :aiAndMe:
 SCHEDULED: <2026-12-28 Mon>
 :PROPERTIES:
@@ -153,9 +185,9 @@ SCHEDULED: <2026-12-28 Mon>
 :BASE: this
 :FOUND: <2026-12-28 Mon>
 :END:
-CBS, assemble (=fullUpdate=, =verify=), its leaf (a =site= realm: one CMDB per site); on Generic-Public the
-dummy site's CMDB. No =cmdb.internal= (Mohsen): its UI is NetBox's =netbox.internal= (Stage 4).
------ Results: ------
+CBS, assemble (=fullUpdate=, =verify=), its leaf (a =site= realm: one CMDB per site); on Generic-Public
+the dummy site's CMDB. No =cmdb.internal= (Mohsen): its UI is NetBox's =netbox.internal= (Stage 4). -----
+Results: ------
 ** -
 
 
@@ -178,9 +210,9 @@ SCHEDULED: <2026-12-28 Mon>
 :FOUND: <2026-12-28 Mon>
 :END:
 =cbaMaterializer.rpycPerfBinding= refuses a sited Inner Rim =site= materializer today. Decide the address
-source (the Platform-BPO's nets, siteRegNets' assignment) and bind it with =accessControl= =open=; a facter
-=site= leaf (=sys/cbm/site/rpyc/facterPerf/=). Tested first on Generic-Public (loopback), then on a sited VM.
------ Results: ------
+source (the Platform-BPO's nets, siteRegNets' assignment) and bind it with =accessControl= =open=; a
+facter =site= leaf (=sys/cbm/site/rpyc/facterPerf/=). Tested first on Generic-Public (loopback), then on
+a sited VM. ----- Results: ------
 ** TODO [#A] <<3.2>> The CBM walk reaches rpyc and site :aiAndMe:
 SCHEDULED: <2026-12-28 Mon>
 :PROPERTIES:
@@ -190,8 +222,8 @@ SCHEDULED: <2026-12-28 Mon>
 :BASE: this
 :FOUND: <2026-12-28 Mon>
 :END:
-Same as bisos-pip/facter AI-WorkPlan.org 2.6: =fullyMaterialize= walks neither =rpyc= nor =site/=; the order
-(a site's registrar before its invokers, facter before the CMDB, the CMDB before NetBox's sync).
+Same as bisos-pip/facter AI-WorkPlan.org 2.6: =fullyMaterialize= walks neither =rpyc= nor =site/=; the
+order (a site's registrar before its invokers, facter before the CMDB, the CMDB before NetBox's sync).
 ----- Results: ------
 ** -
 
@@ -203,11 +235,13 @@ Same as bisos-pip/facter AI-WorkPlan.org 2.6: =fullyMaterialize= walks neither =
 Goal: NetBox as a read-only projection of the CMDB. bisos.netbox is a generic CBM package (the
 cbm-package-authorship pattern: PostgreSQL from bisos.postgres, Redis, NetBox pinned in an isolated venv,
 gunicorn and netbox-rq units, nginx vhost =netbox.internal=, banna port/IP/uid). The repo
-=bisos-pip/netbox= exists (2026-12-28: an initial commit and its AI files); =netbox.internal= comes first.
+=bisos-pip/netbox= exists (2026-12-28: an initial commit and its AI files); =netbox.internal= comes
+first.
 
 * Stage 4 TODOs  -- In Progress
 ** +
-** TODO [#A] <<4.1>> bisos.netbox, the generic CBM package :aiAndMe:
+** DONE [#A] <<4.1>> bisos.netbox, the generic CBM package :aiAndMe:
+CLOSED: [2026-12-28 Mon 05:45]
 :PROPERTIES:
 :ORIGIN: Mohsen
 :IMPORTANCE: Medium
@@ -215,13 +249,12 @@ gunicorn and netbox-rq units, nginx vhost =netbox.internal=, banna port/IP/uid).
 :BASE: this
 :FOUND: <2026-12-28 Mon>
 :END:
-Once the repo exists. Check the chosen NetBox release's Python and PostgreSQL requirements against
-Debian 13 first. Materialized and verified on Generic-Public as =netbox.internal=.
------ Results: ------
-<2026-12-28 Mon> Done in bisos-pip/netbox: its AI-WorkPlan.org Stage 2 (2.1--2.7), all with Results. NetBox 4.7.8 from
-PyPI (wheel mode), hash-pinned in =/bisos/venv/py3/isolated/netbox=; leaf =sys/cbm/site/hereWeb/netbox/= (Mohsen's
-choice); materialized from it on Generic-Public: =http://netbox.internal=, the API end to end, =cbm_verify= ok.
-Not done: a release; the walk (3.2).
+Once the repo exists. Check the chosen NetBox release's Python and PostgreSQL requirements against Debian
+13 first. Materialized and verified on Generic-Public as =netbox.internal=. ----- Results: ------
+<2026-12-28 Mon> Done in bisos-pip/netbox: its AI-WorkPlan.org Stage 2 (2.1--2.7), all with Results.
+NetBox 4.7.8 from PyPI (wheel mode), hash-pinned in =/bisos/venv/py3/isolated/netbox=; leaf
+=sys/cbm/site/hereWeb/netbox/= (Mohsen's choice); materialized from it on Generic-Public:
+=http://netbox.internal=, the API end to end, =cbm_verify= ok. Not done: a release; the walk (3.2).
 ** TODO [#A] <<4.2>> The one-way sync: CMDB -> NetBox, and drift :aiAndMe:
 :PROPERTIES:
 :ORIGIN: Mohsen
@@ -230,10 +263,28 @@ Not done: a release; the walk (3.2).
 :BASE: this
 :FOUND: <2026-12-28 Mon>
 :END:
-pynetbox: boxes and containers to Devices / VirtualMachines (Site from the site), siteRegNets to Prefixes and
-IPs, facter's facts to Platform, serial, interfaces, custom fields. Idempotent; a drift report (observed vs
-intended). Never read back from NetBox as an authority.
------ Results: ------
+pynetbox: boxes and containers to Devices / VirtualMachines (Site from the site), siteRegNets to Prefixes
+and IPs, facter's facts to Platform, serial, interfaces, custom fields. Idempotent; a drift report
+(observed vs intended). Never read back from NetBox as an authority. ----- Results: ------ <2026-12-28
+Mon> Done (with 2.2):
+- =py3/bisos/cmdb/cmdbNetbox.py=: pynetbox (7.9.0) as the =cmdb= user, the token read with sudo from
+  =/etc/netbox/cmdb-api-token= (made by bisos.netbox's sbom: netbox AI-WorkPlan.org 2.8); NetBox's URL
+  from banna. =Sync.ensure= creates or updates by a lookup key, idempotently; =dryRun= only reports. The
+  mapping: Site; Device per box (Manufacturer, DeviceType from dmi, role BISOS Box, serial,
+  =bisos_box_nu=, =bisos_unique_box_id=); a virtual platform as a VirtualMachine in a Cluster (type =
+  facter's =virtual=) on the box's Device (made a member of the cluster: NetBox requires it), its OS as
+  NetBox's Platform, its interface and IP (primary_ip4); a Pure platform on the Device itself; custom
+  fields =bisos_*= created when absent.
+- =py3/bin/cmdbNetbox.cs= (=makeCs.py=; csuList cs.ro, the registrar's invokers, facter_csu):
+  =cmdbCollect=, =netboxSync=, =netboxDrift= (dry; last line =cmdb verify: ok|fail=).
+- =setup.py=: scripts and requires regenerated through Blee; =pynetbox==7.9.0= through the requires
+  dblock's =:extras= (the generator lists only bisos.* imports). pynetbox installed in =dev-bisos3= (only
+  it was added). Tested on this host: the dry run listed 15 creations; =netboxSync= created them (the
+  cluster membership found by NetBox's refusal, then fixed); a second sync 0 changed of 19; =netboxDrift=
+  ok; read back by the API (device, VM, OS, IP, custom fields as mapped); a hand edit in NetBox
+  (=bisos_abode=) reported by the drift and undone by the next sync. Not done: other platforms' facts
+  (3.1); the CBM walk (3.2); IPAM prefixes from siteRegNets; deleting NetBox objects whose BISOS record
+  is gone (the sync only creates and updates); a capability/leaf for the sync (2.3).
 ** -
 
 
@@ -244,7 +295,8 @@ intended). Never read back from NetBox as an authority.
 Goal: apply the rule (=cntnr= -> =pltfrm=, Container -> Platform; Mohsen, 2026-12-28) beyond bisos.cmdb.
 Measured 2026-12-28: =cntnr= in 11 files of bisos.cntnr, 7 of siteRegistrars, 3 of bisos.platform, a few
 elsewhere, 38 under =/bisos/core/bsip/bin=; "container" about 940 times in siteRegistrars (=container_*=,
-=containerRegfps=, svcName =svcSiteRegContainer=, SAP rosmu =svcInvSiteRegContainer.cs=), 75 in bisos.platform.
+=containerRegfps=, svcName =svcSiteRegContainer=, SAP rosmu =svcInvSiteRegContainer.cs=), 75 in
+bisos.platform.
 
 * Stage 5 TODOs  -- In Progress
 ** +
@@ -257,10 +309,10 @@ elsewhere, 38 under =/bisos/core/bsip/bin=; "container" about 940 times in siteR
 :FOUND: <2026-12-28 Mon>
 :END:
 Stored names are data on other hosts and sites: the Platform-BXO layout (=<cid>/self/container.fps/=,
-=containerId=, =containerNu=), the registrar's stores and their parameters, banna's =svcSiteRegContainer=, SAP
-paths. Decide per kind: rename with a migration, keep the stored name with a new code name, or alias; the
-order across repos and releases; whether bisos.cntnr is retired into bisos.platform (already planned there).
------ Results: ------
+=containerId=, =containerNu=), the registrar's stores and their parameters, banna's
+=svcSiteRegContainer=, SAP paths. Decide per kind: rename with a migration, keep the stored name with a
+new code name, or alias; the order across repos and releases; whether bisos.cntnr is retired into
+bisos.platform (already planned there). ----- Results: ------
 ** -
 
 

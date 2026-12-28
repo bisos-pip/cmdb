@@ -43,40 +43,47 @@ def longDescription():
 # b:py3:pypi:setup/version Arguments  :forSys t :forPyPi t :constant "666"
 ####+BEGIN: b:py3:pypi:setup/version :comment "Auto Detected"
 
-# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.13 -- forLocalVersion=0.10 -- constant=NA
+# ./pypiUploadVer DID NOT exist -- forPypiVersion=0.14 -- forLocalVersion=0.10 -- constant=NA
 def pkgVersion():
         return '0.10'
 
 ####+END:
 
 # b:py3:pypi:setup/requires :extras ; :requirements "requirements.txt" (bring here requirements.txt)
-####+BEGIN: b:py3:pypi:setup/requires :extras ()
+####+BEGIN: b:py3:pypi:setup/requires :extras ("pynetbox==7.9.0")
 
-requires = [
+requires = [ 
 "bisos",
 "bisos.b",
+"bisos.banna",
 "bisos.basics",
 "bisos.bpo",
 "bisos.common",
 "bisos.csPlayer",
+"bisos.facter",
+"bisos.platform",
+"bisos.siteRegistrars",
+"pynetbox==7.9.0",
+"setuptools==75.8.0",
+"wheel==0.38.4",
 ]
 ####+END:
 
 # b:py3:pypi:setup/scripts :comment
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
-scripts = [
-'bin/cmdbCntnrRepo.cs',
-'bin/cmdbCntnrVMs.cs',
-'bin/cmdbSiteCntnrs.cs',
+scripts = [ 
+'bin/cmdbNetbox.cs',
+'bin/cmdbPltfrmRepo.cs',
+'bin/cmdbPltfrmVMs.cs',
 ]
 ####+END:
 
 # b:py3:pypi:setup/dataFiles :comment
 ####+BEGIN: b:py3:pypi:setup/dataFiles :comment "Instead of ./MANIFEST.in or in pyproject.toml"
 
-data_files = [
-(' ',  ['lh-agpl3-LICENSE.txt', '_description.org', 'README.rst']),
+data_files = [ 
+('',  ['lh-agpl3-LICENSE.txt', '_description.org', 'README.rst']),
 ]
 ####+END:
 

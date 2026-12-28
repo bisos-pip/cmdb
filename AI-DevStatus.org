@@ -26,36 +26,52 @@ Note to a fresh Claude: this file is intentionally sparse at project start.
 Fill in the sections below when asked to update, following the structure provided.
 
 * Current State
-  <2026-12-28 Mon> bisos.cmdb is to be the CMDB layer over siteRegistrars (the authority), facter (observed
-  facts, pulled by rpyc) and NetBox (a read-only projection: bisos.netbox, =netbox.internal=; no
-  =cmdb.internal=). AI-WorkPlan.org is the central plan for that work across those repos. 2.1 is done: the
-  old code is trimmed and renamed Container -> Platform (=cntnr= -> =pltfrm=); not installed.
-  4.1 is done in bisos-pip/netbox (NetBox 4.7.8 at =netbox.internal=, leaf =site/hereWeb/netbox=, verified).
-  Next: 2.2 (the record and the collector), then 4.2 (the sync into NetBox).
+  <2026-12-28 Mon> The CMDB layer works on Generic-Public: =cmdbNetbox.cs= collects the site's record
+  from the registrar and facter (by rpyc) and projects it into NetBox (=netbox.internal=) idempotently,
+  with a drift report (AI-WorkPlan.org 2.2, 4.2). Not released. Next: 3.1 (other platforms' facts), 3.2
+  (the walk), 2.3 (a leaf).
 
 * Architecture
-  - =py3/bisos/cmdb/cmdbPltfrmRepo.py= :: =CmdbPltfrm_FPs= (fps =purpose=, =terse=, =location= in a Platform-BPO,
-    =<bpo>/<envRelPath>=, e.g. =cmdb/describe=), =cmdbPltfrm_fps=, =cmdbPltfrm_fps_init= (still a copy of fps).
-  - =py3/bisos/cmdb/cmdbPltfrmVMs.py= :: =vmNameOfBpoId=, =pltfrmCmdbApplyToVmTitle=, =vmTitleSet= (virsh titles).
+  - =py3/bisos/cmdb/cmdbPltfrmRepo.py= :: =CmdbPltfrm_FPs= (fps =purpose=, =terse=, =location= in a
+    Platform-BPO, =<bpo>/<envRelPath>=, e.g. =cmdb/describe=), =cmdbPltfrm_fps=, =cmdbPltfrm_fps_init=
+    (still a copy of fps).
+  - =py3/bisos/cmdb/cmdbPltfrmVMs.py= :: =vmNameOfBpoId=, =pltfrmCmdbApplyToVmTitle=, =vmTitleSet= (virsh
+    titles).
   - =py3/bin/cmdbPltfrmRepo.cs=, =cmdbPltfrmVMs.cs= :: one csxu per module.
+  - =py3/bisos/cmdb/cmdbCollect.py= :: the record (site, boxes, platforms) from the registrar and facter,
+    by rpyc.
+  - =py3/bisos/cmdb/cmdbNetbox.py= :: the record into NetBox (pynetbox, as the =cmdb= user); =dryRun= is
+    the drift.
+  - =py3/bin/cmdbNetbox.cs= :: =cmdbCollect=, =netboxSync=, =netboxDrift= (=cmdb verify: ok|fail=).
   - Retired 2026-12-28: =cmdbSiteCntnrs= (=bpoCntnrIds=), =cmdbCntnr_facterCapture=.
 
 * What Works
-  - Not exercised this session.
+  - On this host (Generic-Public): =cmdbCollect=, =netboxSync= (19 objects; a second run changes none),
+    =netboxDrift= ok; a hand edit in NetBox is reported and undone.
 
 * What Is Untested
-  - All of the 0.13 code on this host (no Platform-BPO here: Generic-Public).
+  - A sited platform: other platforms' facts (facter not reachable yet, 3.1), a real site's name and
+    registrar.
+  - The 0.13 code against a Platform-BPO (none here).
 
 * Key Design Decisions
   - Mohsen, 2026-12-28 (AI-WorkPlan.org Overview): siteRegistrars is the authority; facter pulled by rpyc
-    without access control for now; NetBox read-only, in bisos.netbox; first at =.internal= on Generic-Public,
-    with =netbox.internal= as the only UI.
-  - Container is now Platform: =cntnr= -> =pltfrm= in names, code and text (Mohsen, 2026-12-28); the rest of
-    BISOS is AI-WorkPlan.org Stage 5 (stored names, such as =container.fps=, need a decision per kind).
+    without access control for now; NetBox read-only, in bisos.netbox; first at =.internal= on
+    Generic-Public, with =netbox.internal= as the only UI.
+  - Container is now Platform: =cntnr= -> =pltfrm= in names, code and text (Mohsen, 2026-12-28); the rest
+    of BISOS is AI-WorkPlan.org Stage 5 (stored names, such as =container.fps=, need a decision per
+    kind).
+
+  - NetBox's "Platform" is the OS; a BISOS Platform is a NetBox VirtualMachine (or the Device, for Pure).
+  - The API token is bisos.netbox's (=/etc/netbox/cmdb-api-token=, root:netbox 640), not under
+    =/bisos/var/cbm= (world-readable, the CBM layer's records); NetBox-instance (platform) specific
+    (Mohsen agreed, 2026-12-28).
 
 * Records Outside This Repo
-  - The decisions' discussion: bisos-pip/facter AI-WorkPlan.org 2.5 (the Materializer) and this plan's Overview.
-  - The Materializer and rpyc binding: bisos-pip/capability =cbaMaterializer.py=; siteRegistrars AI-WorkPlan.org 2.1.
+  - The decisions' discussion: bisos-pip/facter AI-WorkPlan.org 2.5 (the Materializer) and this plan's
+    Overview.
+  - The Materializer and rpyc binding: bisos-pip/capability =cbaMaterializer.py=; siteRegistrars
+    AI-WorkPlan.org 2.1.
 
 # Local Variables:
 # eval: (setq-local toc-org-max-depth 4)
