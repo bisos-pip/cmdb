@@ -148,7 +148,8 @@ every .cs). Plain =mv= / =rm=:
   (PATH: the repo's =py3/bin=). Not run against a Platform-BPO (none here). Not done: =setup.py= still
   lists the old scripts (=pypiProc.sh= regenerates it: the user's); the installed copies need
   =pypiProc.sh -i pkgReInstall=.
-** TODO [#A] <<2.2>> The CMDB record and the collector :aiAndMe:
+** DONE [#A] <<2.2>> The CMDB record and the collector :aiAndMe:
+CLOSED: [2026-12-28 Mon 07:02]
 SCHEDULED: <2026-12-28 Mon>
 :PROPERTIES:
 :ORIGIN: Mohsen
@@ -161,8 +162,9 @@ One record per box and container, joined from the registrar (=reg_box_list=,
 =reg_container_unitsListAll=, through its invokers) and facter (each platform's performer: its address
 from the registrar's records and siteRegNets). The record's shape is NetBox-independent; NetBox is mapped
 from it in Stage 4. Collected where: a cmdb store (a BPO on a site; on Generic-Public a bro_ with ignored
-updates, as the registrar's). ----- Results: ------ <2026-12-28 Mon> Done (agreed with Mohsen: the
-mapping, the token's home, the name clash note):
+updates, as the registrar's).
+----- Results: ------
+<2026-12-28 Mon> Done (agreed with Mohsen: the mapping, the token's home, the name clash note):
 - =py3/bisos/cmdb/cmdbCollect.py=: the record (=CmdbRecord= of =BoxRec= and =PltfrmRec=,
   NetBox-independent). The registrar through its invokers' SAP, in-process (=cs.ro.roInvokeCmndAtSap=):
   =box_unitsList= and =container_unitsListAll= (each returns full records); never assigns a number. Facts
@@ -186,8 +188,8 @@ SCHEDULED: <2026-12-28 Mon>
 :FOUND: <2026-12-28 Mon>
 :END:
 CBS, assemble (=fullUpdate=, =verify=), its leaf (a =site= realm: one CMDB per site); on Generic-Public
-the dummy site's CMDB. No =cmdb.internal= (Mohsen): its UI is NetBox's =netbox.internal= (Stage 4). -----
-Results: ------
+the dummy site's CMDB. No =cmdb.internal= (Mohsen): its UI is NetBox's =netbox.internal= (Stage 4).
+----- Results: ------
 ** -
 
 
@@ -212,7 +214,8 @@ SCHEDULED: <2026-12-28 Mon>
 =cbaMaterializer.rpycPerfBinding= refuses a sited Inner Rim =site= materializer today. Decide the address
 source (the Platform-BPO's nets, siteRegNets' assignment) and bind it with =accessControl= =open=; a
 facter =site= leaf (=sys/cbm/site/rpyc/facterPerf/=). Tested first on Generic-Public (loopback), then on
-a sited VM. ----- Results: ------
+a sited VM.
+----- Results: ------
 ** TODO [#A] <<3.2>> The CBM walk reaches rpyc and site :aiAndMe:
 SCHEDULED: <2026-12-28 Mon>
 :PROPERTIES:
@@ -250,12 +253,14 @@ CLOSED: [2026-12-28 Mon 05:45]
 :FOUND: <2026-12-28 Mon>
 :END:
 Once the repo exists. Check the chosen NetBox release's Python and PostgreSQL requirements against Debian
-13 first. Materialized and verified on Generic-Public as =netbox.internal=. ----- Results: ------
+13 first. Materialized and verified on Generic-Public as =netbox.internal=.
+----- Results: ------
 <2026-12-28 Mon> Done in bisos-pip/netbox: its AI-WorkPlan.org Stage 2 (2.1--2.7), all with Results.
 NetBox 4.7.8 from PyPI (wheel mode), hash-pinned in =/bisos/venv/py3/isolated/netbox=; leaf
 =sys/cbm/site/hereWeb/netbox/= (Mohsen's choice); materialized from it on Generic-Public:
 =http://netbox.internal=, the API end to end, =cbm_verify= ok. Not done: a release; the walk (3.2).
-** TODO [#A] <<4.2>> The one-way sync: CMDB -> NetBox, and drift :aiAndMe:
+** DONE [#A] <<4.2>> The one-way sync: CMDB -> NetBox, and drift :aiAndMe:
+CLOSED: [2026-12-28 Mon 07:02]
 :PROPERTIES:
 :ORIGIN: Mohsen
 :IMPORTANCE: Medium
@@ -265,8 +270,9 @@ NetBox 4.7.8 from PyPI (wheel mode), hash-pinned in =/bisos/venv/py3/isolated/ne
 :END:
 pynetbox: boxes and containers to Devices / VirtualMachines (Site from the site), siteRegNets to Prefixes
 and IPs, facter's facts to Platform, serial, interfaces, custom fields. Idempotent; a drift report
-(observed vs intended). Never read back from NetBox as an authority. ----- Results: ------ <2026-12-28
-Mon> Done (with 2.2):
+(observed vs intended). Never read back from NetBox as an authority.
+----- Results: ------
+<2026-12-28 Mon> Done (with 2.2):
 - =py3/bisos/cmdb/cmdbNetbox.py=: pynetbox (7.9.0) as the =cmdb= user, the token read with sudo from
   =/etc/netbox/cmdb-api-token= (made by bisos.netbox's sbom: netbox AI-WorkPlan.org 2.8); NetBox's URL
   from banna. =Sync.ensure= creates or updates by a lookup key, idempotently; =dryRun= only reports. The
@@ -312,7 +318,8 @@ Stored names are data on other hosts and sites: the Platform-BXO layout (=<cid>/
 =containerId=, =containerNu=), the registrar's stores and their parameters, banna's
 =svcSiteRegContainer=, SAP paths. Decide per kind: rename with a migration, keep the stored name with a
 new code name, or alias; the order across repos and releases; whether bisos.cntnr is retired into
-bisos.platform (already planned there). ----- Results: ------
+bisos.platform (already planned there).
+----- Results: ------
 ** -
 
 
