@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CS-Lib= for Managing a BpoContainer's CMDB repo
+* ~[Summary]~ :: A =CS-Lib= for Managing a Platform-BPO's CMDB repo
 #+end_org """
 
 ####+BEGIN: b:py3:cs:file/dblockControls :classification "cs-u"
@@ -27,8 +27,9 @@
 
 ####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
 """ #+begin_org
-* *[[elisp:(org-cycle)][| Particulars |]]* :: Authors, version
-** This File: /bisos/git/bxRepos/bisos-pip/siteRegistrars/py3/bisos/siteRegistrars/boxRegfps.py
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/auth/bxRepos/bisos-pip/cmdb/py3/bisos/cmdb/cmdbPltfrmRepo.py
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/cmdb/py3/bisos/cmdb/cmdbPltfrmRepo.py
 ** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
 #+end_org """
 ####+END:
@@ -121,16 +122,16 @@ def examples_csu(
     cmnd = cs.examples.cmndEnter
 
     if sectionTitle == 'default':
-        cs.examples.menuChapter('CMDB Container FileParams Access And Management --- Applicable To BPO Containers*')
+        cs.examples.menuChapter('CMDB Platform FileParams Access And Management --- Applicable To Platform-BPOs*')
 
     thisBpoId = "pmp_HSS-1012"
     thisEnvRelPath = 'cmdb/describe'
     this_bpoRepoName = 'cmdb'
 
-    cmnd('cmdbCntnr_fps', pars=od([('bpoId', thisBpoId), ('envRelPath', thisEnvRelPath)]), args="getExamples")
-    cmnd('cmdbCntnr_fps', pars=od([('bpoId', thisBpoId), ('envRelPath', thisEnvRelPath)]), args="setExamples")
+    cmnd('cmdbPltfrm_fps', pars=od([('bpoId', thisBpoId), ('envRelPath', thisEnvRelPath)]), args="getExamples")
+    cmnd('cmdbPltfrm_fps', pars=od([('bpoId', thisBpoId), ('envRelPath', thisEnvRelPath)]), args="setExamples")
 
-    cs.examples.menuChapter('CMDB Repo Management --- Applicable To BPO Containers*')
+    cs.examples.menuChapter('CMDB Repo Management --- Applicable To Platform-BPOs*')
 
     cmnd('bpoRepo_gitAction', csName="bpoRepos.cs", pars=od([('bpoId', thisBpoId), ('bpoRepoName', this_bpoRepoName)]), args="repoCreateAndPush_withIcm")
 
@@ -146,13 +147,13 @@ def commonParamsSpecify(
 ** Based on static methods of _FPs classes.
     """
 
-    CmdbCntnr_FPs.fps_asCsParamsAdd(icmParams,)
+    CmdbPltfrm_FPs.fps_asCsParamsAdd(icmParams,)
 
-####+BEGIN: bx:dblock:python:class :className "CmdbCntnr_FPs" :superClass "bpoFpsCls.BpoFpsCls" :comment "" :classType "basic"
+####+BEGIN: bx:dblock:python:class :className "CmdbPltfrm_FPs" :superClass "bpoFpsCls.BpoFpsCls" :comment "" :classType "basic"
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  Cls-basic  [[elisp:(outline-show-subtree+toggle)][||]] /CmdbCntnr_FPs/ bpoFpsCls.BpoFpsCls  [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  Cls-basic  [[elisp:(outline-show-subtree+toggle)][||]] /CmdbPltfrm_FPs/ bpoFpsCls.BpoFpsCls  [[elisp:(org-cycle)][| ]]
 #+end_org """
-class CmdbCntnr_FPs(bpoFpsCls.BpoFpsCls):
+class CmdbPltfrm_FPs(bpoFpsCls.BpoFpsCls):
 ####+END:
     """
 ** Abstraction of the PalsBase for LiveTargets
@@ -311,11 +312,11 @@ class CmdbCntnr_FPs(bpoFpsCls.BpoFpsCls):
         #return self.fpsBaseInst
         pass
 
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "cmdbCntnr_fps" :comment "" :extent "verify" :parsMand "bpoId envRelPath" :argsMin 1 :argsMax 9999 :pyInv ""
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "cmdbPltfrm_fps" :comment "" :extent "verify" :parsMand "bpoId envRelPath" :argsMin 1 :argsMax 9999 :pyInv ""
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<cmdbCntnr_fps>>  =verify= parsMand=bpoId envRelPath argsMin=1 argsMax=9999 ro=cli   [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<cmdbPltfrm_fps>>  =verify= parsMand=bpoId envRelPath argsMin=1 argsMax=9999 ro=cli   [[elisp:(org-cycle)][| ]]
 #+end_org """
-class cmdbCntnr_fps(cs.Cmnd):
+class cmdbPltfrm_fps(cs.Cmnd):
     cmndParamsMandatory = [ 'bpoId', 'envRelPath', ]
     cmndParamsOptional = [ ]
     cmndArgsLen = {'Min': 1, 'Max': 9999,}
@@ -348,12 +349,12 @@ class cmdbCntnr_fps(cs.Cmnd):
 
         #fpsBase = os.path.join(bpo.bpoBaseDir_obtain(bpoId), envRelPath)
 
-        basedFps = b.pattern.sameInstance(CmdbCntnr_FPs, bpoId, envRelPath)
+        basedFps = b.pattern.sameInstance(CmdbPltfrm_FPs, bpoId, envRelPath)
 
         fpsBase = basedFps.basePath_obtain()
 
         if action == "getExamples" or action == "setExamples":
-            # print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} name={basedFps.__class__.__name__}.")
+            # print(f"With fpBase={fpsBase} and cls={CmdbPltfrm_FPs} name={basedFps.__class__.__name__}.")
             if b.fpCls.fpParamsReveal(cmndOutcome=cmndOutcome).cmnd(
                     rtInv=rtInv,
                     cmndOutcome=cmndOutcome,
@@ -363,7 +364,7 @@ class cmdbCntnr_fps(cs.Cmnd):
             ).isProblematic(): return(b_io.eh.badOutcome(cmndOutcome))
 
         elif action == "menu":
-            print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} NOTYET.")
+            print(f"With fpBase={fpsBase} and cls={CmdbPltfrm_FPs} NOTYET.")
         else:
             print(f"bad input {action}")
 
@@ -398,11 +399,11 @@ class cmdbCntnr_fps(cs.Cmnd):
 
 
 
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "cmdbCntnr_fps" :comment "" :extent "verify" :parsMand "bpoId envRelPath" :argsMin 1 :argsMax 9999 :pyInv ""
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "cmdbPltfrm_fps_init" :comment "" :extent "verify" :parsMand "bpoId envRelPath" :argsMin 1 :argsMax 9999 :pyInv ""
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<cmdbCntnr_fps>>  =verify= parsMand=bpoId envRelPath argsMin=1 argsMax=9999 ro=cli   [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<cmdbPltfrm_fps_init>>  =verify= parsMand=bpoId envRelPath argsMin=1 argsMax=9999 ro=cli   [[elisp:(org-cycle)][| ]]
 #+end_org """
-class cmdbCntnr_fps(cs.Cmnd):
+class cmdbPltfrm_fps_init(cs.Cmnd):
     cmndParamsMandatory = [ 'bpoId', 'envRelPath', ]
     cmndParamsOptional = [ ]
     cmndArgsLen = {'Min': 1, 'Max': 9999,}
@@ -435,12 +436,12 @@ class cmdbCntnr_fps(cs.Cmnd):
 
         #fpsBase = os.path.join(bpo.bpoBaseDir_obtain(bpoId), envRelPath)
 
-        basedFps = b.pattern.sameInstance(CmdbCntnr_FPs, bpoId, envRelPath)
+        basedFps = b.pattern.sameInstance(CmdbPltfrm_FPs, bpoId, envRelPath)
 
         fpsBase = basedFps.basePath_obtain()
 
         if action == "getExamples" or action == "setExamples":
-            # print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} name={basedFps.__class__.__name__}.")
+            # print(f"With fpBase={fpsBase} and cls={CmdbPltfrm_FPs} name={basedFps.__class__.__name__}.")
             if b.fpCls.fpParamsReveal(cmndOutcome=cmndOutcome).cmnd(
                     rtInv=rtInv,
                     cmndOutcome=cmndOutcome,
@@ -450,7 +451,7 @@ class cmdbCntnr_fps(cs.Cmnd):
             ).isProblematic(): return(b_io.eh.badOutcome(cmndOutcome))
 
         elif action == "menu":
-            print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} NOTYET.")
+            print(f"With fpBase={fpsBase} and cls={CmdbPltfrm_FPs} NOTYET.")
         else:
             print(f"bad input {action}")
 
@@ -482,178 +483,6 @@ class cmdbCntnr_fps(cs.Cmnd):
         )
 
         return cmndArgsSpecDict
-
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "cmdbCntnr_fps_init" :comment "" :extent "verify" :parsMand "bpoId envRelPath" :argsMin 1 :argsMax 9999 :pyInv ""
-""" #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<cmdbCntnr_fps_init>>  =verify= parsMand=bpoId envRelPath argsMin=1 argsMax=9999 ro=cli   [[elisp:(org-cycle)][| ]]
-#+end_org """
-class cmdbCntnr_fps_init(cs.Cmnd):
-    cmndParamsMandatory = [ 'bpoId', 'envRelPath', ]
-    cmndParamsOptional = [ ]
-    cmndArgsLen = {'Min': 1, 'Max': 9999,}
-
-    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
-    def cmnd(self,
-             rtInv: cs.RtInvoker,
-             cmndOutcome: b.op.Outcome,
-             bpoId: typing.Optional[str]=None,  # Cs Mandatory Param
-             envRelPath: typing.Optional[str]=None,  # Cs Mandatory Param
-             argsList: typing.Optional[list[str]]=None,  # CsArgs
-    ) -> b.op.Outcome:
-
-        failed = b_io.eh.badOutcome
-        callParamsDict = {'bpoId': bpoId, 'envRelPath': envRelPath, }
-        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, argsList).isProblematic():
-            return failed(cmndOutcome)
-        cmndArgsSpecDict = self.cmndArgsSpec()
-        bpoId = csParam.mappedValue('bpoId', bpoId)
-        envRelPath = csParam.mappedValue('envRelPath', envRelPath)
-####+END:
-        self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
-        #+end_org """)
-
-        cmndArgsSpecDict = self.cmndArgsSpec()
-
-        action = self.cmndArgsGet("0", cmndArgsSpecDict, argsList)
-        actionArgs = self.cmndArgsGet("1&9999", cmndArgsSpecDict, argsList)
-
-        #fpsBase = os.path.join(bpo.bpoBaseDir_obtain(bpoId), envRelPath)
-
-        basedFps = b.pattern.sameInstance(CmdbCntnr_FPs, bpoId, envRelPath)
-
-        fpsBase = basedFps.basePath_obtain()
-
-        if action == "getExamples" or action == "setExamples":
-            # print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} name={basedFps.__class__.__name__}.")
-            if b.fpCls.fpParamsReveal(cmndOutcome=cmndOutcome).cmnd(
-                    rtInv=rtInv,
-                    cmndOutcome=cmndOutcome,
-                    fpBase=fpsBase,
-                    cls=basedFps.__class__.__name__,
-                    argsList=[action],
-            ).isProblematic(): return(b_io.eh.badOutcome(cmndOutcome))
-
-        elif action == "menu":
-            print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} NOTYET.")
-        else:
-            print(f"bad input {action}")
-
-        return(cmndOutcome)
-
-####+BEGIN: b:py3:cs:method/args :methodName "cmndArgsSpec" :methodType "anyOrNone" :retType "bool" :deco "default" :argsList "self"
-    """ #+begin_org
-**  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  Mtd-T-anyOrNone [[elisp:(outline-show-subtree+toggle)][||]] /cmndArgsSpec/ deco=default  deco=default   [[elisp:(org-cycle)][| ]]
-    #+end_org """
-    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
-    def cmndArgsSpec(self, ):
-####+END:
-        """  #+begin_org
-** [[elisp:(org-cycle)][| *cmndArgsSpec:* | ]]
-        #+end_org """
-
-        cmndArgsSpecDict = cs.arg.CmndArgsSpecDict()
-        cmndArgsSpecDict.argsDictAdd(
-            argPosition="0",
-            argName="action",
-            argChoices=['getExamples', 'setExamples',],
-            argDescription="Action to be specified by rest"
-        )
-        cmndArgsSpecDict.argsDictAdd(
-            argPosition="1&9999",
-            argName="actionArgs",
-            argChoices=[],
-            argDescription="Rest of args for use by action"
-        )
-
-        return cmndArgsSpecDict
-
-
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "cmdbCntnr_facterCapture" :comment "" :extent "verify" :parsMand "bpoId envRelPath" :argsMin 1 :argsMax 9999 :pyInv ""
-""" #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<cmdbCntnr_facterCapture>>  =verify= parsMand=bpoId envRelPath argsMin=1 argsMax=9999 ro=cli   [[elisp:(org-cycle)][| ]]
-#+end_org """
-class cmdbCntnr_facterCapture(cs.Cmnd):
-    cmndParamsMandatory = [ 'bpoId', 'envRelPath', ]
-    cmndParamsOptional = [ ]
-    cmndArgsLen = {'Min': 1, 'Max': 9999,}
-
-    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
-    def cmnd(self,
-             rtInv: cs.RtInvoker,
-             cmndOutcome: b.op.Outcome,
-             bpoId: typing.Optional[str]=None,  # Cs Mandatory Param
-             envRelPath: typing.Optional[str]=None,  # Cs Mandatory Param
-             argsList: typing.Optional[list[str]]=None,  # CsArgs
-    ) -> b.op.Outcome:
-
-        failed = b_io.eh.badOutcome
-        callParamsDict = {'bpoId': bpoId, 'envRelPath': envRelPath, }
-        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, argsList).isProblematic():
-            return failed(cmndOutcome)
-        cmndArgsSpecDict = self.cmndArgsSpec()
-        bpoId = csParam.mappedValue('bpoId', bpoId)
-        envRelPath = csParam.mappedValue('envRelPath', envRelPath)
-####+END:
-        self.cmndDocStr(f""" #+begin_org
-** [[elisp:(org-cycle)][| *CmndDesc:* | ]]  A starting point command.
-        #+end_org """)
-
-        cmndArgsSpecDict = self.cmndArgsSpec()
-
-        action = self.cmndArgsGet("0", cmndArgsSpecDict, argsList)
-        actionArgs = self.cmndArgsGet("1&9999", cmndArgsSpecDict, argsList)
-
-        #fpsBase = os.path.join(bpo.bpoBaseDir_obtain(bpoId), envRelPath)
-
-        basedFps = b.pattern.sameInstance(CmdbCntnr_FPs, bpoId, envRelPath)
-
-        fpsBase = basedFps.basePath_obtain()
-
-        if action == "getExamples" or action == "setExamples":
-            # print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} name={basedFps.__class__.__name__}.")
-            if b.fpCls.fpParamsReveal(cmndOutcome=cmndOutcome).cmnd(
-                    rtInv=rtInv,
-                    cmndOutcome=cmndOutcome,
-                    fpBase=fpsBase,
-                    cls=basedFps.__class__.__name__,
-                    argsList=[action],
-            ).isProblematic(): return(b_io.eh.badOutcome(cmndOutcome))
-
-        elif action == "menu":
-            print(f"With fpBase={fpsBase} and cls={CmdbCntnr_FPs} NOTYET.")
-        else:
-            print(f"bad input {action}")
-
-        return(cmndOutcome)
-
-####+BEGIN: b:py3:cs:method/args :methodName "cmndArgsSpec" :methodType "anyOrNone" :retType "bool" :deco "default" :argsList "self"
-    """ #+begin_org
-**  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  Mtd-T-anyOrNone [[elisp:(outline-show-subtree+toggle)][||]] /cmndArgsSpec/ deco=default  deco=default   [[elisp:(org-cycle)][| ]]
-    #+end_org """
-    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
-    def cmndArgsSpec(self, ):
-####+END:
-        """  #+begin_org
-** [[elisp:(org-cycle)][| *cmndArgsSpec:* | ]]
-        #+end_org """
-
-        cmndArgsSpecDict = cs.arg.CmndArgsSpecDict()
-        cmndArgsSpecDict.argsDictAdd(
-            argPosition="0",
-            argName="action",
-            argChoices=['getExamples', 'setExamples',],
-            argDescription="Action to be specified by rest"
-        )
-        cmndArgsSpecDict.argsDictAdd(
-            argPosition="1&9999",
-            argName="actionArgs",
-            argChoices=[],
-            argDescription="Rest of args for use by action"
-        )
-
-        return cmndArgsSpecDict
-
 
 
 ####+BEGIN: b:py3:cs:framework/endOfFile :basedOn "classification"

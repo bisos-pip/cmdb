@@ -8,8 +8,18 @@
 ~See Also~: [[https://pypi.org/project/bisos.facter][At PYPI]] | [[https://github.com/bisos-pip/pycs][bisos.PyCS]] | [[https://github.com/bisos-pip/cmdb][bisos.cmdb]]
 
 * Overview
-bisos.cmdb is a python package that uses the PyCS-Framework for NOTYET.
+bisos.cmdb is BISOS's CMDB (Configuration Management DataBase) layer. It joins three sources:
+bisos.siteRegistrars, the authority (boxes, platforms, their networks); bisos.facter, the observed
+facts of each platform, pulled by rpyc; and NetBox (bisos.netbox, =http://netbox.internal=), a read-only
+projection that bisos.cmdb feeds and that gives a UI, an API and drift reports. Changes are made in
+BISOS, never in NetBox. The plan is =AI-WorkPlan.org= (central for this work across those repos).
 It is a BISOS-Capability and a Standalone-BISOS-Package.
+
+Container is now Platform (=cntnr= -> =pltfrm=, 2026-12-28). Today's commands:
+- =cmdbPltfrmRepo.cs= --- a Platform-BPO's CMDB fps (=purpose=, =terse=, =location=, at =cmdb/describe=)
+  and its cmdb repo.
+- =cmdbPltfrmVMs.cs= --- VM titles (virsh) from those fps.
+Retired 2026-12-28: =cmdbSiteCntnrs.cs= (the registrar lists the same) and the =facterCapture= stub.
 
 /bisos.cmdb/ is based on PyCS-Foundation and can be used both as a Command and
 as a Service (invoke/perform model of remote operations) using RPYC for central
@@ -72,7 +82,9 @@ See https://github.com/bisos-pip/b for an overview.
 
 *  Uses of bisos.cmdb
 
-Within BISOS,  bisos.cmdb is used as a common facility.
+Within BISOS, bisos.cmdb is the CMDB layer over siteRegistrars, facter and NetBox (see Overview).
+The collector and the NetBox sync are planned (AI-WorkPlan.org 2.2, 4.2); =cmdb.cs=, =roPerf-cmdb.cs=
+and =roInv-cmdb.cs=, named under Usage below, do not exist yet.
 
 
 * bisos.cmdb as a Standalone Piece of BISOS

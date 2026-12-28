@@ -28,8 +28,9 @@
 
 ####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
 """ #+begin_org
-* *[[elisp:(org-cycle)][| Particulars |]]* :: Authors, version
-** This File: /bisos/git/auth/bxRepos/bisos-pip/marmee/py3/bin/marmeeRuns.cs
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/auth/bxRepos/bisos-pip/cmdb/py3/bin/cmdbPltfrmRepo.cs
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/cmdb/py3/bin/cmdbPltfrmRepo.cs
 ** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
 #+end_org """
 ####+END:
@@ -38,11 +39,10 @@
 """ #+begin_org
 * *[[elisp:(org-cycle)][| Particulars-csInfo |]]*
 #+end_org """
-import typing
-csInfo: typing.Dict[str, typing.Any] = { 'moduleName': ['marmeeRuns'], }
-csInfo['version'] = '202210202346'
+if 'csInfo' not in globals(): import typing ; csInfo: typing.Dict[str, typing.Any] = { 'moduleName': ['loadAs'], }
+csInfo['version'] = '202612280233'
 csInfo['status']  = 'inUse'
-csInfo['panel'] = 'marmeeRuns-Panel.org'
+csInfo['panel'] = 'cmdbPltfrmRepo-Panel.org'
 csInfo['groupingType'] = 'IcmGroupingType-pkged'
 csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 ####+END:
@@ -91,17 +91,16 @@ import collections
    "bisos.b.fpCls"
    "bisos.b.clsMethod_csu"
    "bisos.common.csCmndsRun"
-   "bisos.cmdb.cmdbCntnrRepo"
-   "bisos.cmdb.cmdbCntnrVMs"
+   "bisos.cmdb.cmdbPltfrmRepo"
  ))
 #+END_SRC
 #+RESULTS:
-| bisos.b.cs.ro | bisos.csPlayer.bleep | bisos.bpo.bpo | bisos.b.fpCls | bisos.b.clsMethod_csu | bisos.common.csCmndsRun | bisos.cmdb.cmdbCntnrRepo | bisos.cmdb.cmdbCntnrVMs |
+| bisos.b.cs.ro | bisos.csPlayer.bleep | bisos.bpo.bpo | bisos.b.fpCls | bisos.b.clsMethod_csu | bisos.common.csCmndsRun | bisos.cmdb.cmdbPltfrmRepo |
 #+end_org """
 
 ####+BEGIN: b:py3:cs:framework/csuListProc :pyImports t :csuImports t :csuParams t
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CsFrmWrk   [[elisp:(outline-show-subtree+toggle)][||]] =Process CSU List= with /8/ in csuList pyImports=t csuImports=t csuParams=t
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CsFrmWrk   [[elisp:(outline-show-subtree+toggle)][||]] ~Process CSU List~ with /7/ in csuList pyImports=t csuImports=t csuParams=t
 #+end_org """
 
 from bisos.b.cs import ro
@@ -110,11 +109,9 @@ from bisos.bpo import bpo
 from bisos.b import fpCls
 from bisos.b import clsMethod_csu
 from bisos.common import csCmndsRun
-from bisos.cmdb import cmdbCntnrRepo
-from bisos.cmdb import cmdbCntnrVMs
+from bisos.cmdb import cmdbPltfrmRepo
 
-
-csuList = [ 'bisos.b.cs.ro', 'bisos.csPlayer.bleep', 'bisos.bpo.bpo', 'bisos.b.fpCls', 'bisos.b.clsMethod_csu', 'bisos.common.csCmndsRun', 'bisos.cmdb.cmdbCntnrRepo', 'bisos.cmdb.cmdbCntnrVMs', ]
+csuList = [ 'bisos.b.cs.ro', 'bisos.csPlayer.bleep', 'bisos.bpo.bpo', 'bisos.b.fpCls', 'bisos.b.clsMethod_csu', 'bisos.common.csCmndsRun', 'bisos.cmdb.cmdbPltfrmRepo', ]
 
 g_importedCmndsModules = cs.csuList_importedModules(csuList)
 
@@ -125,10 +122,13 @@ def g_extraParams():
 
 ####+END:
 
-####+BEGIN: b:py3:cs:main/exposedSymbols :classes ()
+####+BEGIN: b:py3:cs:main/exposedSymbols :classes ("cmdbPltfrmRepo.CmdbPltfrm_FPs")
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CsFrmWrk   [[elisp:(outline-show-subtree+toggle)][||]] ~Exposed Symbols List Specification~ with /0/ in Classes List
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CsFrmWrk   [[elisp:(outline-show-subtree+toggle)][||]] ~CS Controls and Exposed Symbols List Specification~ with /1/ in Classes List
 #+end_org """
+
+CmdbPltfrm_FPs = cmdbPltfrmRepo.CmdbPltfrm_FPs # exec/eval-ed as __main__.ClassName
+
 ####+END:
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "CmndSvcs" :anchor ""  :extraInfo "Command Services Section"
@@ -173,7 +173,7 @@ class examples(cs.Cmnd):
 **  [[elisp:(org-cycle)][| ]]  [[elisp:(blee:ppmm:org-mode-toggle)][Nat]] [[elisp:(beginning-of-buffer)][Top]] [[elisp:(delete-other-windows)][(1)]] || Examples   ::  Default Mail From Complete File [[elisp:(org-cycle)][| ]]
 """
 
-        cmdbCntnrVMs.examples_csu(sectionTitle="default")
+        cmdbPltfrmRepo.examples_csu(sectionTitle="default")
 
         # b.ignore(ro.__doc__, fpCls.__doc__, clsMethod_csu.__doc__)  # We are not using these modules, but they are auto imported.
 

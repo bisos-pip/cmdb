@@ -42,25 +42,19 @@
 * [[elisp:(show-all)][(>]]  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_  _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_       [[elisp:(outline-show-subtree+toggle)][| *Design and Evolution:* |]]  TODOs  [[elisp:(org-shifttab)][<)]] E|
 ####+END
 ** +
-** TODO Create cmdbFacter library
-** TODO cmdbDblock.cs will combine cmdbCntnrRepo and cmdbFacter to produce org based reports.
-** TODO [#B] Facter Based CMDB -- Build on  cmdbSummary of facter_csu.py
+** The plan (2026-12-28): bisos.cmdb is the CMDB layer over siteRegistrars (the authority), facter
+   (observed facts, pulled by rpyc) and NetBox (a read-only projection, bisos.netbox, at netbox.internal).
+   See [[file:../../../../AI-WorkPlan.org][AI-WorkPlan.org]]. Container is now Platform (cntnr -> pltfrm).
 ** -
 * +
-* cmdbCntnrRepo.cs  -- Creates ~bpo/cmdb/description FPs, CreateAndPush the cmdb repo to bpo
+* cmdbPltfrmRepo.cs  -- Creates ~bpo/cmdb/describe FPs (purpose, terse, location), CreateAndPush the cmdb repo to bpo
 ** +
 ** TODO Guest and Host initializations need to be tested -- do not over write
-** TODO During Container Realization, cmdbCntnrRepo.cs needs to be invoked.
-** TODO In cmdb next to description also create facter directory/repo
+** TODO During Platform Realization, cmdbPltfrmRepo.cs needs to be invoked.
 ** -
-* cmdbCntnrVMs.cs   -- Based on cmdb repo FPs, adds title through virsh to VMs
+* cmdbPltfrmVMs.cs   -- Based on cmdb repo FPs, adds title through virsh to VMs
 ** +
-** TODO During Guest Materialization, cmdbCntnrVMs.cs  needs to be invoked.
-** -
-* cmdbSiteCntnrs.cs -- Applies actions to all (or some) containers of this site
-** +
-** TODO Auto create site reports -- Using facter info and description
-** TODO Setup initialized CMDB FPs for all containers
+** TODO During Guest Materialization, cmdbPltfrmVMs.cs  needs to be invoked.
 ** -
 * -B|
 ####+BEGIN: blee:bxPanel:separator :outLevel 1

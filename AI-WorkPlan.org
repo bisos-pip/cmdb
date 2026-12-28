@@ -1,0 +1,270 @@
+#+title: Work Plan
+#+DATE: <2026-06-10 Wed 13:54>
+#+AUTHOR: Mohsen BANAN
+#+OPTIONS: toc:4
+#+TAGS: me ai aiAndMe
+
+# Provenance (installed once by aiActivity.cs --- not regenerated):
+#   Date:      2026-12-28T03:35:16+00:00
+#   User:      bystar
+#   Templates: /bisos/apps/defaults/ai-templates
+#   Command:   /bisos/venv/py3/devbin/aiActivity.cs -i initiate --activity=bisos-pip
+
+####+BEGIN: b:ai:file/particulars
+* AI Working Context
+  Working Directory: /bisos/git/auth/bxRepos/bisos-pip/cmdb
+  File: /bisos/git/auth/bxRepos/bisos-pip/cmdb/AI-WorkPlan.org
+  Activity: bisos-pip
+  Companion Docs: AI-WORKFLOW.org, AI-Activity.org, AI-DevStatus.org, README.org
+####+END:
+
+####+BEGIN: b:ai:workflow/driver
+####+END:
+
+This Work Plan file drives the AI collaborative development.
+Interactions are broken down into "Stages". Each Stage has a set
+of TODOs that I work with Claude to accomplish.
+
+Note to a fresh Claude: read this file together with AI-WORKFLOW.org,
+AI-Activity.org and AI-DevStatus.org to orient yourself. The =<<Context Confirmation>>=
+TODO below is the standard first step, or use =/bx-session-start= as the automated equivalent.
+TODOs tagged =:ai:= are assigned to Claude. After completing a TODO, summarize results
+under =----- Results: ------= and mark it DONE.
+
+
+* Overview, Purpose and Context
+
+<<Overview>>
+
+bisos.cmdb is BISOS's CMDB layer, and this file is the central work plan for it: the work it needs in
+bisos.facter, bisos.siteRegistrars, bisos.capability and bisos.netbox is planned here, and its Results
+point into those repos' own files.
+
+The three sources, and how they are joined (decided with Mohsen, 2026-12-28, in a bisos-pip/av session,
+after bisos-pip/facter AI-WorkPlan.org 2.5):
+- *siteRegistrars is the authority* (intended state): boxes, containers (model/abode/purpose), and
+  siteRegNets (abode -> networks, IP assignments). Git-based, in the site's BPOs.
+- *facter supplies observed facts* (OS, DMI serial/UUID, interfaces, IPs), *pulled by rpyc* from each
+  platform's facter performer, *without access control for now* (=accessControl= =open= on the site's
+  network).
+- *NetBox is a read-only projection*, fed one way by bisos.cmdb (pynetbox): a UI, an API for others, and
+  drift reports (facter's observed against the registrar's intended). Changes are made in BISOS, never
+  in NetBox. NetBox is its own generic CBM package, *bisos.netbox* (Mohsen creates the repo); bisos.cmdb
+  is the layer on top.
+- *Initially =.internal= on Generic-Public*: everything is first served and regression-tested on one
+  machine, with the dummy site (=bro_rawBisosSite=), as siteRegistrars is. The UI is NetBox's
+  =netbox.internal=, created first; there is no =cmdb.internal= (Mohsen, 2026-12-28).
+- *Container is now Platform* (=cntnr= -> =pltfrm=), in names, code and text (Mohsen, 2026-12-28): done in
+  bisos.cmdb (2.1); the rest of BISOS in Stage 5.
+
+Related terms: the modelAndTerminology panel (Materializer, Rpyc-Reach, CapabilityQualifier).
+
+* Stage 0: Confirm AI's Understanding of This Repo's Context
+
+Goal: Confirm AI's understanding of the context and capture that in [[Context Confirmation]] TODO.
+
+
+* Stage 0 TODOs
+** +
+** LOOP [#A] <<Context Confirmation>> for AI (typically triggered by /bx-session-start) :aiAndMe:
+SCHEDULED: <2026-06-09 Tue>
+Must be repeated each time a new Claude instance is started here.
+Based on the series of files starting from CLAUDE.md in this repo,
+describe succinctly what you have understood.
+Enumerate explicitly which files you have imported and which you have considered.
+Prompt the user to confirm that the desired/appropriate model (/model) is being used for this project.
+Since this is to be repeated, leave the todo tag as LOOP.
+** -
+
+* Stage 1: Misc Place Holder 
+
+<<Stage 1>>
+
+Goal: A placeholder for misc ideas and TODOs
+
+
+* Stage 1 TODOs (Misc)
+** +
+** TODO [#C] A Placeholder
+** -
+
+
+* Stage 2: Shape bisos.cmdb
+
+<<Stage 2>>
+
+Goal: turn the old bisos.cmdb (0.13: per-container CMDB fps in a Platform-BPO) into the CMDB layer of
+the [[Overview]]: a collector of the registrar's records and facter's facts, independent of NetBox, as a
+capability served at =.internal= on Generic-Public.
+
+* Stage 2 TODOs  -- In Progress
+** +
+** TODO [#A] <<2.1>> The old code: keep, rework or retire :aiAndMe:
+SCHEDULED: <2026-12-28 Mon>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this, bisos-pip/full
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+The 0.13 modules: =cmdbCntnrRepo.py= (=CmdbCntnr_FPs=: =purpose=, =terse=, =location= in a Platform-BPO;
+=cmdbCntnr_facterCapture=, a stub), =cmdbCntnrVMs.py= (VM titles from the BPO), =cmdbSiteCntnrs.py=
+(=bpoCntnrIds=). No code outside this repo imports them (only bisos.full's setup.py lists the package).
+Decide which survive the new layer; =purpose= duplicates the registrar's, =location= has no home yet.
+----- Results: ------
+<2026-12-28 Mon> Done as recommended and agreed (Mohsen: "Go with 2.1 on that basis"; cntnr -> pltfrm in
+every .cs). Plain =mv= / =rm=:
+- Retired: =cmdbSiteCntnrs.py= and =bin/cmdbSiteCntnrs.cs= (=bpoCntnrIds=: the registrar lists the same), and
+  =cmdbCntnr_facterCapture= (a stub; the collector of 2.2 replaces it).
+- Renamed: =cmdbCntnrRepo= -> =cmdbPltfrmRepo= (module and .cs; =CmdbCntnr_FPs= -> =CmdbPltfrm_FPs=,
+  =cmdbCntnr_fps[_init]= -> =cmdbPltfrm_fps[_init]=); =cmdbCntnrVMs= -> =cmdbPltfrmVMs= (=cntnrCmdbApplyToVmTitle=
+  -> =pltfrmCmdbApplyToVmTitle=). Texts: BpoContainer -> Platform-BPO. A second, identical =cmdbCntnr_fps=
+  class (it silently overrode the first) removed. =cmdbPltfrm_fps_init= is still a copy of =cmdbPltfrm_fps=
+  (examples only): kept by name, to make a real init when the record of 2.2 is settled.
+- Kept: the fps =purpose=, =terse=, =location= (=fp_cmdb_*=, at =<Platform-BPO>/cmdb/describe=); =location=
+  is to become a field of the 2.2 record (the registrar has nothing for it). =cmdbPltfrmVMs= (virsh titles)
+  kept as is, its place (virtualization rather than CMDB) to decide later.
+- Dblocks regenerated through Blee (particulars, csInfo, csuListProc, exposedSymbols, the renamed classHeads);
+  the panel's Design and Evolution text updated; the model panel's Platform entry records the rule.
+Tested: =py_compile= of all; =cmdbPltfrmRepo.cs= and =cmdbPltfrmVMs.cs= show their menus (PATH: the repo's
+=py3/bin=). Not run against a Platform-BPO (none here). Not done: =setup.py= still lists the old scripts
+(=pypiProc.sh= regenerates it: the user's); the installed copies need =pypiProc.sh -i pkgReInstall=.
+** TODO [#A] <<2.2>> The CMDB record and the collector :aiAndMe:
+SCHEDULED: <2026-12-28 Mon>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this, bisos-pip/siteRegistrars, bisos-pip/facter
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+One record per box and container, joined from the registrar (=reg_box_list=, =reg_container_unitsListAll=,
+through its invokers) and facter (each platform's performer: its address from the registrar's records and
+siteRegNets). The record's shape is NetBox-independent; NetBox is mapped from it in Stage 4. Collected
+where: a cmdb store (a BPO on a site; on Generic-Public a bro_ with ignored updates, as the registrar's).
+----- Results: ------
+** TODO [#A] <<2.3>> bisos.cmdb as a capability, at .internal on Generic-Public :aiAndMe:
+SCHEDULED: <2026-12-28 Mon>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this, bxObjects/bro_rawBisos, bisos-pip/banna, bxGenesis/start
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+CBS, assemble (=fullUpdate=, =verify=), its leaf (a =site= realm: one CMDB per site); on Generic-Public the
+dummy site's CMDB. No =cmdb.internal= (Mohsen): its UI is NetBox's =netbox.internal= (Stage 4).
+----- Results: ------
+** -
+
+
+* Stage 3: Reaching facter across the site
+
+<<Stage 3>>
+
+Goal: the collector pulls facter from every platform of a site by rpyc, without access control for now.
+Work in bisos-pip/capability and bisos-pip/facter, planned here.
+
+* Stage 3 TODOs  -- In Progress
+** +
+** TODO [#A] <<3.1>> The site binding of an rpyc performer :aiAndMe:
+SCHEDULED: <2026-12-28 Mon>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: bisos-pip/capability, bisos-pip/facter
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+=cbaMaterializer.rpycPerfBinding= refuses a sited Inner Rim =site= materializer today. Decide the address
+source (the Platform-BPO's nets, siteRegNets' assignment) and bind it with =accessControl= =open=; a facter
+=site= leaf (=sys/cbm/site/rpyc/facterPerf/=). Tested first on Generic-Public (loopback), then on a sited VM.
+----- Results: ------
+** TODO [#A] <<3.2>> The CBM walk reaches rpyc and site :aiAndMe:
+SCHEDULED: <2026-12-28 Mon>
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: bisos-pip/capability, bxObjects/bro_rawBisos
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+Same as bisos-pip/facter AI-WorkPlan.org 2.6: =fullyMaterialize= walks neither =rpyc= nor =site/=; the order
+(a site's registrar before its invokers, facter before the CMDB, the CMDB before NetBox's sync).
+----- Results: ------
+** -
+
+
+* Stage 4: NetBox
+
+<<Stage 4>>
+
+Goal: NetBox as a read-only projection of the CMDB. bisos.netbox is a generic CBM package (the
+cbm-package-authorship pattern: PostgreSQL from bisos.postgres, Redis, NetBox pinned in an isolated venv,
+gunicorn and netbox-rq units, nginx vhost =netbox.internal=, banna port/IP/uid). The repo
+=bisos-pip/netbox= exists (2026-12-28: an initial commit and its AI files); =netbox.internal= comes first.
+
+* Stage 4 TODOs  -- In Progress
+** +
+** TODO [#A] <<4.1>> bisos.netbox, the generic CBM package :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: bisos-pip/netbox, bisos-pip/banna, bisos-pip/postgres, bxObjects/bro_rawBisos
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+Once the repo exists. Check the chosen NetBox release's Python and PostgreSQL requirements against
+Debian 13 first. Materialized and verified on Generic-Public as =netbox.internal=.
+----- Results: ------
+<2026-12-28 Mon> Done in bisos-pip/netbox: its AI-WorkPlan.org Stage 2 (2.1--2.7), all with Results. NetBox 4.7.8 from
+PyPI (wheel mode), hash-pinned in =/bisos/venv/py3/isolated/netbox=; leaf =sys/cbm/site/hereWeb/netbox/= (Mohsen's
+choice); materialized from it on Generic-Public: =http://netbox.internal=, the API end to end, =cbm_verify= ok.
+Not done: a release; the walk (3.2).
+** TODO [#A] <<4.2>> The one-way sync: CMDB -> NetBox, and drift :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: this, bisos-pip/netbox
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+pynetbox: boxes and containers to Devices / VirtualMachines (Site from the site), siteRegNets to Prefixes and
+IPs, facter's facts to Platform, serial, interfaces, custom fields. Idempotent; a drift report (observed vs
+intended). Never read back from NetBox as an authority.
+----- Results: ------
+** -
+
+
+* Stage 5: Container is now Platform, across BISOS
+
+<<Stage 5>>
+
+Goal: apply the rule (=cntnr= -> =pltfrm=, Container -> Platform; Mohsen, 2026-12-28) beyond bisos.cmdb.
+Measured 2026-12-28: =cntnr= in 11 files of bisos.cntnr, 7 of siteRegistrars, 3 of bisos.platform, a few
+elsewhere, 38 under =/bisos/core/bsip/bin=; "container" about 940 times in siteRegistrars (=container_*=,
+=containerRegfps=, svcName =svcSiteRegContainer=, SAP rosmu =svcInvSiteRegContainer.cs=), 75 in bisos.platform.
+
+* Stage 5 TODOs  -- In Progress
+** +
+** TODO [#B] <<5.1>> Plan the rename: names in code, and stored names :aiAndMe:
+:PROPERTIES:
+:ORIGIN: Mohsen
+:IMPORTANCE: Medium
+:REPO: bisos-pip/siteRegistrars, bisos-pip/platform, bisos-pip/cntnr, bisos-pip/banna, bisos/bsip4
+:BASE: this
+:FOUND: <2026-12-28 Mon>
+:END:
+Stored names are data on other hosts and sites: the Platform-BXO layout (=<cid>/self/container.fps/=,
+=containerId=, =containerNu=), the registrar's stores and their parameters, banna's =svcSiteRegContainer=, SAP
+paths. Decide per kind: rename with a migration, keep the stored name with a new code name, or alias; the
+order across repos and releases; whether bisos.cntnr is retired into bisos.platform (already planned there).
+----- Results: ------
+** -
+
+
+# Local Variables:
+# eval: (setq-local toc-org-max-depth 4)
+# eval: (setq-local org-log-done 'time)
+# End:

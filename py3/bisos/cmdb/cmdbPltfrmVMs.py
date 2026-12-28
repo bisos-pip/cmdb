@@ -27,8 +27,9 @@
 
 ####+BEGIN: b:prog:file/particulars :authors ("./inserts/authors-mb.org")
 """ #+begin_org
-* *[[elisp:(org-cycle)][| Particulars |]]* :: Authors, version
-** This File: /bisos/git/auth/bxRepos/bisos-pip/bpo/py3/bisos/bpo/bpo.py
+* *[[elisp:(org-cycle)][| Particulars |]]* :: This File, Authors, version
+** This File: /bisos/git/auth/bxRepos/bisos-pip/cmdb/py3/bisos/cmdb/cmdbPltfrmVMs.py
+** File True Name: /bisos/git/auth/bxRepos/bisos-pip/cmdb/py3/bisos/cmdb/cmdbPltfrmVMs.py
 ** Authors: Mohsen BANAN, http://mohsen.banan.1.byname.net/contact
 #+end_org """
 ####+END:
@@ -37,6 +38,7 @@
 """ #+begin_org
 * *[[elisp:(org-cycle)][| Particulars-csInfo |]]*
 #+end_org """
+from sys import setrecursionlimit
 import typing
 csInfo: typing.Dict[str, typing.Any] = { 'moduleName': ['bpo'], }
 csInfo['version'] = '202210010431'
@@ -79,7 +81,7 @@ Module description comes here.
 ** Imports Based On Classification=cs-u
 #+end_org """
 from bisos import b
-from bisos.b import cs
+from bisos.b import cs, parsGetAsDictValue
 from bisos.b import b_io
 from bisos.common import csParam
 
@@ -92,6 +94,8 @@ import os
 import enum
 
 from bisos.basics import pattern
+
+from bisos.cmdb import cmdbPltfrmRepo
 
 ####+BEGIN: bx:dblock:python:section :title "Enumerations"
 """
@@ -141,39 +145,141 @@ def examples_csu(
     literal = cs.examples.execInsert
 
     if sectionTitle == 'default':
-        cs.examples.menuChapter('*CMDB Container FileParams Access And Management --- Applicable To BPO Containers*')
+        cs.examples.menuChapter('*Apply Platform-BPO Info As Title to VM*')
 
-    this_bpoId = "pmp_HSS-1012"
-    this_bpoRepoName = 'cmdb'
+    this_bpoId = "pmp_VSS-1004"
 
-    cmnd('bpoCntnrIds', wrapper="bpoAcctManage.sh -i bpoIdsList | grep pmp_ |",
-         pars=od([('bpoId', this_bpoId),]), args="py")
+    cmnd('vmTitleSet', pars=od([('bpoId', this_bpoId),]), args="""'multi-word Title' 'short description'""")
 
-    cmnd('bpoCntnrIds', pars=od([('bpoId', this_bpoId),]), args="py")
+    cmnd('pltfrmCmdbApplyToVmTitle', wrapper="bpoAcctManage.sh -i bpoIdsList | grep pmp_VSS |",)
 
-    cmnd('bpoCntnrIds', wrapper="bxoGitlab.py -v 30 -i acctList | grep pmp_ |",
-         pars=od([('bpoId', this_bpoId),]), args="py")
+    cmnd('pltfrmCmdbApplyToVmTitle', pars=od([('bpoId', this_bpoId),]))
+
 
     cs.examples.menuChapter('*Prepatory Actions*')
 
-    literal(f"""bxoGitlab.py -v 30 -i acctList | grep pmp_""")
-    literal(f"""bxoGitlab.py -v 30 -i acctList | grep pmp_ |  bpoActivate.sh -h -v -n showRun -p privacy="priv" -i bpoActivate""")
+    literal(f"""virsh --connect qemu:///system list --all --title""")
+    literal(f"""virsh --connect qemu+ssh://localhost/system desc unspecified --current --title "TitleOfVm" --new-desc 'Description of VM comes here'""")
+    literal(f"""bxoGitlab.py -v 30 -i acctList | grep pmp_ | bpoActivate.sh -h -v -n showRun -p privacy="priv" -i bpoActivate""")
 
-####+BEGIN: bx:dblock:python:section :title "ICM Commands"
+####+BEGIN: bx:dblock:python:section :title "Support Functions"
 """
-*  [[elisp:(beginning-of-buffer)][Top]] ############## [[elisp:(blee:ppmm:org-mode-toggle)][Nat]] [[elisp:(delete-other-windows)][(1)]]    *ICM Commands*  [[elisp:(org-cycle)][| ]]  [[elisp:(org-show-subtree)][|=]]
+*  [[elisp:(beginning-of-buffer)][Top]] ############## [[elisp:(blee:ppmm:org-mode-toggle)][Nat]] [[elisp:(delete-other-windows)][(1)]]    *Support Functions*  [[elisp:(org-cycle)][| ]]  [[elisp:(org-show-subtree)][|=]]
+"""
+####+END:
+
+####+BEGIN: b:py3:cs:func/typing :funcName "vmNameOfBpoId" :funcType "eType" :retType "" :deco "default" :argsList ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  F-T-eType  [[elisp:(outline-show-subtree+toggle)][||]] /vmNameOfBpoId/  deco=default  [[elisp:(org-cycle)][| ]]
+#+end_org """
+@cs.track(fnLoc=True, fnEntry=True, fnExit=True)
+def vmNameOfBpoId(
+####+END:
+        bpoId: typing.AnyStr = '',
+) -> str:
+    """ #+begin_org
+** [[elisp:(org-cycle)][| *DocStr | ] For example pmp_VSS-1004 becomes bxoVSS-1004
+    #+end_org """
+    return bpoId.replace("pmp_", "bxo")
+
+
+####+BEGIN: bx:dblock:python:section :title "CS Commands"
+"""
+*  [[elisp:(beginning-of-buffer)][Top]] ############## [[elisp:(blee:ppmm:org-mode-toggle)][Nat]] [[elisp:(delete-other-windows)][(1)]]    *CS Commands*  [[elisp:(org-cycle)][| ]]  [[elisp:(org-show-subtree)][|=]]
 """
 ####+END:
 
 
-####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "bpoCntnrIds" :comment "" :parsMand "" :parsOpt "bpoId" :argsMin 1 :argsMax 1 :pyInv "pyStdinParams"
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "pltfrmCmdbApplyToVmTitle" :comment "" :parsMand "" :parsOpt "bpoId" :argsMin 0 :argsMax 0 :pyInv "pyStdinParams"
 """ #+begin_org
-*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<bpoCntnrIds>>  =verify= parsOpt=bpoId argsMin=1 argsMax=1 ro=cli pyInv=pyStdinParams   [[elisp:(org-cycle)][| ]]
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<pltfrmCmdbApplyToVmTitle>>  =verify= parsOpt=bpoId ro=cli pyInv=pyStdinParams   [[elisp:(org-cycle)][| ]]
 #+end_org """
-class bpoCntnrIds(cs.Cmnd):
+class pltfrmCmdbApplyToVmTitle(cs.Cmnd):
     cmndParamsMandatory = [ ]
     cmndParamsOptional = [ 'bpoId', ]
-    cmndArgsLen = {'Min': 1, 'Max': 1,}
+    cmndArgsLen = {'Min': 0, 'Max': 0,}
+
+    @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
+    def cmnd(self,
+             rtInv: cs.RtInvoker,
+             cmndOutcome: b.op.Outcome,
+             bpoId: typing.Optional[str]=None,  # Cs Optional Param
+             pyStdinParams: typing.Any=None,   # pyInv Argument
+    ) -> b.op.Outcome:
+
+        failed = b_io.eh.badOutcome
+        callParamsDict = {'bpoId': bpoId, }
+        if self.invocationValidate(rtInv, cmndOutcome, callParamsDict, None).isProblematic():
+            return failed(cmndOutcome)
+        bpoId = csParam.mappedValue('bpoId', bpoId)
+####+END:
+
+        self.cmndDocStr(f""" #+begin_org
+** [[elisp:(org-cycle)][| *CmndDesc:* | ]] /arg1/ specifies a git action. stdin is a list of bpoIds
+        #+end_org """)
+
+        self.captureRunStr(""" #+begin_org
+#+begin_src sh :results output :session shared
+  csExamples.cs --par1Example="par1Mantory" --par2Example="par2Optional" -i parsArgsStdinCmndResult arg1 argTwo
+#+end_src
+#+RESULTS:
+:
+        #+end_org """)
+        if self.justCaptureP(): return cmndOutcome
+
+        def beforeThem():
+            pass
+        beforeThem()
+
+        def processEach(eachBpoId):
+            fps = cmdbPltfrmRepo.CmdbPltfrm_FPs(eachBpoId, 'cmdb/describe')
+            purpose = fps.fps_getParam('purpose').parValueGet()
+            terse = fps.fps_getParam('terse').parValueGet()
+            if (res := vmTitleSet().pyWCmnd(cmndOutcome,
+                   bpoId=bpoId, argsList=[f"{purpose}", f"{terse}"],
+            ).results) == None: return failed(cmndOutcome)
+
+
+####+BEGIN: b:py3:func/processStdinAsBpoIdParams :comment with-processEach
+        """ #+begin_org
+***  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  processStdinAsBpoIdParams [[elisp:(outline-show-subtree+toggle)][||]]  =with-processEach=  [[elisp:(org-cycle)][| ]]
+        #+end_org """
+        if pyStdinParams is None:
+            pyStdinParams = b_io.stdin.read()
+
+        def processStdinAsBpoIdParams():
+
+            if bpoId:
+                effectiveParams = [ bpoId ] + pyStdinParams.split()
+            else:
+                effectiveParams = pyStdinParams.split()
+
+            if len(effectiveParams) == 0:
+                b_io.eh.critical_usageError(
+                    "Missing Input Params: One of bpoId, stdin or pyStdinParams; should have a param."
+                )
+
+            for eachBpoId in effectiveParams:
+                processEach(eachBpoId)
+
+        processStdinAsBpoIdParams()
+####+END:
+
+        def afterThem():
+            pass
+        afterThem()
+
+        return(cmndOutcome)
+
+
+####+BEGIN: b:py3:cs:cmnd/classHead :cmndName "vmTitleSet" :comment "" :parsMand "" :parsOpt "bpoId" :argsMin 2 :argsMax 2 :pyInv ""
+""" #+begin_org
+*  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  CmndSvc-   [[elisp:(outline-show-subtree+toggle)][||]] <<vmTitleSet>>  =verify= parsOpt=bpoId argsMin=3 argsMax=3 ro=cli   [[elisp:(org-cycle)][| ]]
+#+end_org """
+class vmTitleSet(cs.Cmnd):
+    cmndParamsMandatory = [ ]
+    cmndParamsOptional = [ 'bpoId', ]
+    cmndArgsLen = {'Min': 3, 'Max': 3,}
 
     @cs.track(fnLoc=True, fnEntry=True, fnExit=True)
     def cmnd(self,
@@ -181,7 +287,6 @@ class bpoCntnrIds(cs.Cmnd):
              cmndOutcome: b.op.Outcome,
              bpoId: typing.Optional[str]=None,  # Cs Optional Param
              argsList: typing.Optional[list[str]]=None,  # CsArgs
-             pyStdinParams: typing.Any=None,   # pyInv Argument
     ) -> b.op.Outcome:
 
         failed = b_io.eh.badOutcome
@@ -205,56 +310,25 @@ class bpoCntnrIds(cs.Cmnd):
         #+end_org """)
         if self.justCaptureP(): return cmndOutcome
 
-        cmndArgsSpecDict = self.cmndArgsSpec()
-        action = self.cmndArgsGet("0", cmndArgsSpecDict, argsList)
+        title = self.cmndArgsGet("0", cmndArgsSpecDict, argsList)
+        description = self.cmndArgsGet("1", cmndArgsSpecDict, argsList)
 
-        def beforeThem():
-            if action == "py":
-                print("[", end=" ")
-            else:
-                b_io.eh.critical_usageError("")
-        beforeThem()
+        print(f"""bpoId={bpoId} -- title={title} -- description={description}""")
 
-        def processEach(each):
-            if action == "py":
-                print(each, end=" ")
-            else:
-                b_io.eh.critical_usageError("")
+        vmBaseName = vmNameOfBpoId(bpoId)
 
-####+BEGIN: b:py3:func/processStdinAsBpoIdParams :comment with-processEach
-        """ #+begin_org
-***  _[[elisp:(blee:menu-sel:outline:popupMenu)][±]]_ _[[elisp:(blee:menu-sel:navigation:popupMenu)][Ξ]]_ [[elisp:(outline-show-branches+toggle)][|=]] [[elisp:(bx:orgm:indirectBufOther)][|>]] *[[elisp:(blee:ppmm:org-mode-toggle)][|N]]*  processStdinAsBpoIdParams [[elisp:(outline-show-subtree+toggle)][||]]  =with-processEach=  [[elisp:(org-cycle)][| ]]
-        #+end_org """
-        if not pyStdinParams:
-            pyStdinParams = b_io.stdin.read()
+        # This is temporary. The vagrant-number should come from vagrant dir
+        if (vmName := b.subProc.WOpW(invedBy=self, log=1,).bash(
+                f"""virsh --connect qemu:///system list --all | grep {vmBaseName} | tail  -1  | tr -s " " | cut -d ' ' -f 3""",
+        ).stdoutRstrip) == None: return(b_io.eh.badOutcome(cmndOutcome))
 
-        def processStdinAsBpoIdParams():
+        if (output := b.subProc.WOpW(invedBy=self, log=1,).bash(
+                f"""virsh --connect qemu:///system desc {vmName} --current --title "{title}" --new-desc ':: {description}'""",
+        ).stdoutRstrip) == None: return(b_io.eh.badOutcome(cmndOutcome))
+        # ignore output
 
-            if bpoId:
-                effectiveParams = [ bpoId ] + pyStdinParams.split()
-            else:
-                effectiveParams = pyStdinParams.split()
+        return cmndOutcome.set(opResults=f"{title}",)
 
-            if len(effectiveParams) == 0:
-                b_io.eh.critical_usageError(
-                    "Missing Input Params: One of bpoId, stdin or pyStdinParams; should have a param."
-                )
-
-            for each in effectiveParams:
-                processEach(each)
-
-        processStdinAsBpoIdParams()
-####+END:
-
-        def afterThem():
-            if action == "py":
-                print(" ]", end="\n")
-            else:
-                b_io.eh.critical_usageError("")
-        afterThem()
-
-
-        return(cmndOutcome)
 
 
 ####+BEGIN: b:py3:cs:method/args :methodName "cmndArgsSpec" :methodType "anyOrNone" :retType "bool" :deco "default" :argsList "self"
@@ -271,9 +345,15 @@ class bpoCntnrIds(cs.Cmnd):
         cmndArgsSpecDict = cs.arg.CmndArgsSpecDict()
         cmndArgsSpecDict.argsDictAdd(
             argPosition="0",
-            argName="action",
-            argChoices=['py', 'setExamples',],
-            argDescription="Action to be specified by rest"
+            argName="title",
+            argChoices=[],
+            argDescription="A human oriented name for the VM"
+        )
+        cmndArgsSpecDict.argsDictAdd(
+            argPosition="1",
+            argName="description",
+            argChoices=[],
+            argDescription="A description of the VM"
         )
 
         return cmndArgsSpecDict
