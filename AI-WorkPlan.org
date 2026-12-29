@@ -228,6 +228,20 @@ SCHEDULED: <2026-12-28 Mon>
 Same as bisos-pip/facter AI-WorkPlan.org 2.6: =fullyMaterialize= walks neither =rpyc= nor =site/=; the
 order (a site's registrar before its invokers, facter before the CMDB, the CMDB before NetBox's sync).
 ----- Results: ------
+<2026-12-29 Tue> The walk, from a bisos-pip/av session (Mohsen: add site, with platform; bro_rawBisosPlatform is
+the tree of regression testing, where everything is to be tested; the gate is the system's control):
+- bisos-pip/capability =sysCbmManage_csu.py=: =cbmDispatch= (=fullyMaterialize=) walks, after =pals=, the
+  =laterWalkRoots=: =site/=, then =collective/rpyc=, then =platform/=; =fullyVerify='s =verifyWalkRoots= too.
+- bxObjects/bro_rawBisos: =ftoBranchProc.spcs= for =site/= (=rpyc=, then =hereWeb=), =site/rpyc/=
+  (siteRegistrars), =site/hereWeb/= (netbox), =collective/rpyc/= (facterPerf, siteRegistrars), each with
+  =leavesOrdered = []= (without it a leaf is visited twice; fixed in the four =platform/= branch files too).
+- bxGenesis/start =rawBisosCBMs/README.org=: the walk's scope.
+Order: the site's registrar (=site/rpyc=) before its invokers (=collective/rpyc=). Not ordered by the walk:
+facter before the CMDB and the CMDB before NetBox's sync (no CMDB leaf yet); netbox needs postgres, which no
+walked leaf brings.
+Tested: each new branch walks its leaves once, in order (=cbm_control=); capability =tests/verify.sh= 88 PASS;
+=sysCbmManage.cs -i fullyVerify= here reaches the seven new leaves (all skip: gate =available=). Not run:
+=fullyMaterialize= (it would materialize the enabled leaves of this host).
 ** -
 
 
