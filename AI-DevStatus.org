@@ -26,6 +26,11 @@ Note to a fresh Claude: this file is intentionally sparse at project start.
 Fill in the sections below when asked to update, following the structure provided.
 
 * Current State
+  <2026-12-30 Wed> cmdb is a capability (AI-WorkPlan.org 2.3): =cmdb-cbs.pcs= (induct, no sbom) and
+  =cmdb-assemble.cs= (=fullUpdate=: =netboxSync=; =verify=: =netboxDrift=), leaf =site/induct/cmdb/=
+  (bro_rawBisos, enabled), placed by the walk order (bisos-pip/capability 7.1) after the registrar,
+  facterPerf and NetBox. Found on a deb13 box: rawBisosCbm succeeded and NetBox stayed empty, since no
+  leaf ran the sync. Not released: 0.14 on PyPI has no CBS; the leaf's bootstrap needs 0.15.
   <2026-12-28 Mon> The CMDB layer works on Generic-Public: =cmdbNetbox.cs= collects the site's record
   from the registrar and facter (by rpyc) and projects it into NetBox (=netbox.internal=) idempotently,
   with a drift report (AI-WorkPlan.org 2.2, 4.2). Not released. Next: 3.1 (other platforms' facts), 3.2
@@ -48,11 +53,16 @@ Fill in the sections below when asked to update, following the structure provide
 * What Works
   - On this host (Generic-Public): =cmdbCollect=, =netboxSync= (19 objects; a second run changes none),
     =netboxDrift= ok; a hand edit in NetBox is reported and undone.
+  - 2026-12-30: =cmdb-assemble.cs -i verify= (=cmdb verify: ok=), =cmdb-cbs.pcs -i cbs_qualify= (ok, induct);
+    at the leaf =cbm_control= (enabled) and =cbm_verify= (ok); the walk order lists it as a leaf.
 
 * What Is Untested
   - A sited platform: other platforms' facts (facter not reachable yet, 3.1), a real site's name and
     registrar.
   - The 0.13 code against a Platform-BPO (none here).
+  - The leaf's =cbm_materialize= and =cmdb-assemble.cs -i fullUpdate= (no materialize on this host; with no
+    drift here it would change nothing), its bootstrap (needs 0.15 on PyPI), and a full rawBisosCbm run
+    that fills NetBox.
 
 * Key Design Decisions
   - Mohsen, 2026-12-28 (AI-WorkPlan.org Overview): siteRegistrars is the authority; facter pulled by rpyc

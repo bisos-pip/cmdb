@@ -73,6 +73,8 @@ requires = [
 ####+BEGIN: b:py3:pypi:setup/scripts :comment ""
 
 scripts = [ 
+'bin/cmdb-assemble.cs',
+'bin/cmdb-cbs.pcs',
 'bin/cmdbNetbox.cs',
 'bin/cmdbPltfrmRepo.cs',
 'bin/cmdbPltfrmVMs.cs',

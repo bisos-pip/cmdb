@@ -28,6 +28,10 @@ Retired 2026-12-28: =cmdbSiteCntnrs.cs= (the registrar lists the same) and the =
 - =cmdbNetbox.cs= --- the CMDB into NetBox: =cmdbCollect= (the site's record, from the registrar and
   facter by rpyc), =netboxSync= (one way, idempotent, as NetBox's =cmdb= user), =netboxDrift= (dry: what
   a sync would change; =cmdb verify: ok|fail=).
+- =cmdb-cbs.pcs=, =cmdb-assemble.cs= --- cmdb as a capability (type induct, no sbom): =fullUpdate= is
+  =netboxSync=, =verify= is =netboxDrift=. Its CBM leaf is =sys/cbm/site/induct/cmdb/= (bro_rawBisos),
+  which the walk order (=sys/cbm/cbmWalkOrder.spcs=) runs after the registrar, facter and NetBox, so a
+  rawBisosCbm run fills NetBox (AI-WorkPlan.org 2.3).
 
 The mapping: a box is a NetBox Device; a virtual platform (a container, a Virt guest) a VirtualMachine in
 a Cluster on its box's Device; a Pure platform the Device itself. Mind the names: NetBox's "Platform" is
@@ -99,7 +103,8 @@ See https://github.com/bisos-pip/b for an overview.
 *  Uses of bisos.cmdb
 
 Within BISOS, bisos.cmdb is the CMDB layer over siteRegistrars, facter and NetBox (see Overview).
-The collector and the NetBox sync are =cmdbNetbox.cs= (AI-WorkPlan.org 2.2, 4.2); =cmdb.cs=,
+The collector and the NetBox sync are =cmdbNetbox.cs= (AI-WorkPlan.org 2.2, 4.2), materialized as the
+capability cmdb (=cmdb-cbs.pcs=, 2.3); =cmdb.cs=,
 =roPerf-cmdb.cs= and =roInv-cmdb.cs=, named under Usage below, do not exist yet.
 
 

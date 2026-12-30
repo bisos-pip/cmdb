@@ -189,7 +189,28 @@ SCHEDULED: <2026-12-28 Mon>
 :END:
 CBS, assemble (=fullUpdate=, =verify=), its leaf (a =site= realm: one CMDB per site); on Generic-Public
 the dummy site's CMDB. No =cmdb.internal= (Mohsen): its UI is NetBox's =netbox.internal= (Stage 4).
+<2026-12-30 Wed> Found on a deb13 box: rawBisosCbm succeeded and NetBox stayed empty, since no leaf runs
+the sync. Decided (Mohsen): the leaf is =site/induct/cmdb= (the sync installs no units), placed by the walk
+order after =site/rpyc=, =collective/rpyc= and =site/hereWeb= (bisos-pip/capability AI-WorkPlan.org 7.1,
+done; its entry is in bro_rawBisos's =sys/cbm/cbmWalkOrder.spcs=, absent until this leaf is planted). Open:
+whether netbox's materialize creates the =cmdb= user and its token on a fresh host.
 ----- Results: ------
+<2026-12-30 Wed> Done:
+- The cmdb user and its token: bisos.netbox's =netbox-sbom.pcs= makes both, once (=cmdbTokenScript=,
+  =/etc/netbox/cmdb-api-token=, root:netbox 640), so a fresh host has them after netbox materializes.
+- =py3/bin/cmdb-cbs.pcs= (induct, =sbom=None=: pynetbox is in =requires=; no materializers) and
+  =py3/bin/cmdb-assemble.cs= (=fullUpdate=: =cmdbNetbox.cs -i netboxSync=; =verify=: =netboxDrift=, last line
+  =cmdb verify: ok|fail=), from facterInv's; dblocks and setup.py's =scripts= regenerated in Blee.
+- bro_rawBisos: =sys/cbm/site/induct/= (branch file) and its leaf =cmdb/= (=cbmProc.spcs= basename
+  =cmdb-cbs.pcs=, =verifySpec= the assemble's verify, =cbmBootstrap-sbom.pcs= =pp("bisos.cmdb")=, gate
+  =enabled=, as netbox's); =site/ftoBranchProc.spcs= lists =induct= after =hereWeb=. The walk order
+  (capability 7.1) places it after =site/rpyc=, =collective/rpyc= and =site/hereWeb=.
+- The catalog (bxGenesis/start) has its row; README, DevStatus.
+Tested here: the assemble's menu and =verify= (ok); =cbs_qualify= (ok) and =cbs_type= (induct); at the
+leaf the menu, =cbm_control= (enabled), =cbm_verify= (ok); =walkOrder_list= (a leaf), =site/='s walk (rpyc,
+hereWeb, induct).
+Not done: =cbm_materialize= (not on this host); a release (0.15) --- until then the box's bootstrap installs
+0.14, which has no =cmdb-cbs.pcs=, and the leaf fails as cbsSpec-unresolvable.
 ** -
 
 
