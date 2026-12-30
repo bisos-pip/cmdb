@@ -66,7 +66,7 @@ FACTS = (
     "memory.system.total",
 )
 
-# facter's invoker SAP for this platform (facter-assemble.cs -i roInvSapCreate makes it).
+# facter's invoker SAP for this platform (facterInv-assemble.cs -i roInvSapCreate makes it).
 FACTER_HERE = ("here", "svcFacter", "facter-roInv.cs")
 
 GENERIC_PUBLIC_SITE = "generic-public"
